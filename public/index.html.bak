@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTÜ Ekstrem Sporlar Topluluğu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066FF;
+            --neon-orange: #FF6B35;
+            --dark-bg: #1E40AF;
+            --darker-bg: #1E40AF;
+            --text-primary: #F5F5F5;
+            --text-secondary: #A0A0B0;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .display-font {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+
+        /* Hero Video Simulation */
+        .hero-video {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 100%);
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(10, 14, 39, 0.4) 0%, rgba(10, 14, 39, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .animated-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 102, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Glowing Text Effect */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 102, 255, 0.8), 0 0 40px rgba(0, 102, 255, 0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 102, 255, 0.8), 0 0 40px rgba(0, 102, 255, 0.4); }
+            to { text-shadow: 0 0 30px rgba(0, 102, 255, 1), 0 0 60px rgba(0, 102, 255, 0.6); }
+        }
+
+        /* Card Hover Effects */
+        .event-card, .sport-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before, .sport-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .event-card:hover, .sport-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.3);
+        }
+
+        .event-card:hover::before, .sport-card:hover::before {
+            left: 100%;
+        }
+
+        /* Staggered Fade-In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-orange);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052CC 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--neon-orange);
+            color: var(--neon-orange);
+            padding: 12px 28px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-orange);
+            color: var(--dark-bg);
+            transform: scale(1.05);
+        }
+
+        /* Section Dividers */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+            margin: 60px 0;
+            opacity: 0.3;
+        }
+
+        /* Form Styles */
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 14px 18px;
+            width: 100%;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+        }
+
+        /* Safety Warning Box */
+        .safety-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border-left: 4px solid var(--neon-orange);
+            padding: 24px;
+            margin: 40px 0;
+        }
+
+        /* Image Placeholder Effects */
+        .img-placeholder {
+            background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Typography */
+        @media (max-width: 768px) {
+            .hero-video h1 {
+                font-size: 48px !important;
+            }
+            .hero-video p {
+                font-size: 18px !important;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-opacity-90 backdrop-blur-md" style="background-color: rgba(10, 14, 39, 0.9);">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-orange-500 rounded-lg flex items-center justify-center">
+                    <span class="display-font text-2xl font-bold">YTÜ</span>
+                </div>
+                <span class="display-font text-xl">EKSTREM SPORLAR</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#anasayfa" class="nav-link hover:text-blue-400">Anasayfa</a>
+                <a href="/blog" class="nav-link hover:text-blue-400">Blog</a>
+                <a href="#topluluklarimiz" class="nav-link hover:text-blue-400">Topluluklarımız</a>
+                <a href="#etkinlikler" class="nav-link hover:text-blue-400">Etkinlikler</a>
+                <a href="#kayit" class="nav-link hover:text-blue-400">Üye Ol</a>
+                <a href="/member-login.html" id="panelLink" class="nav-link hover:text-blue-400">Panel</a>
+            </div>
+            
+            <!-- Profil Dropdown -->
+            <div class="relative">
+                <button id="profileBtn" class="hidden flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-blue-600 transition" onclick="toggleProfileMenu()">
+                    <div id="profileInitials" class="w-8 h-8 bg-gradient-to-br from-blue-500 to-orange-500 rounded-full flex items-center justify-center text-sm font-bold"></div>
+                    <span id="profileName" class="hidden md:inline text-sm"></span>
+                </button>
+                
+                <!-- Dropdown Menu -->
+                <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-blue-500 rounded-lg shadow-lg">
+                    <div class="p-4 border-b border-blue-500">
+                        <p id="profileEmail" class="text-xs text-gray-400"></p>
+                    </div>
+                    <a href="/member-panel.html" class="block px-4 py-2 hover:bg-blue-600 transition">Panelem</a>
+                    <button onclick="logout()" class="w-full text-left px-4 py-2 hover:bg-red-600 transition">Çıkış Yap</button>
+                </div>
+            </div>
+            
+            <button class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="hero-video">
+        <div class="animated-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
+            <h1 class="display-font text-7xl md:text-9xl mb-6 glow-text fade-in">
+                SINIRLARI AŞ
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-300 max-w-2xl fade-in delay-1">
+                Yıldız Teknik Üniversitesi'nin adrenalin ve macera merkezi. Tırmanıştan yamaç paraşütüne, dalıştan kayağa tüm ekstrem sporları keşfet.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 fade-in delay-2">
+                <button class="btn-primary display-font" onclick="document.getElementById('kayit').scrollIntoView({behavior: 'smooth'})">
+                    BİZE KATIL
+                </button>
+                <button class="btn-secondary display-font" onclick="document.getElementById('etkinlikler').scrollIntoView({behavior: 'smooth'})">
+                    ETKİNLİKLER
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg class="w-8 h-8 text-white opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gradient-to-b from-dark-bg to-darker-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center fade-in delay-1">
+                    <div class="display-font text-5xl text-blue-400 mb-2">250+</div>
+                    <div class="text-gray-400">Aktif Üye</div>
+                </div>
+                <div class="text-center fade-in delay-2">
+                    <div class="display-font text-5xl text-orange-400 mb-2">12</div>
+                    <div class="text-gray-400">Farklı Branş</div>
+                </div>
+                <div class="text-center fade-in delay-3">
+                    <div class="display-font text-5xl text-blue-400 mb-2">48</div>
+                    <div class="text-gray-400">Yıllık Etkinlik</div>
+                </div>
+                <div class="text-center fade-in delay-4">
+                    <div class="display-font text-5xl text-orange-400 mb-2">15+</div>
+                    <div class="text-gray-400">Yıllık Deneyim</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topluluklarımız Section -->
+    <section id="topluluklarimiz" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="display-font text-6xl mb-4 text-center">TOPLULUKLARIMIZ</h2>
+            <p class="text-center text-gray-400 mb-16 text-lg">Seni bekleyen adrenalin dolu disiplinler</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+                <!-- Kayak & Snowboard -->
+                <a href="/kayak.html" class="sport-card p-8 rounded-lg fade-in delay-3 block no-underline hover:opacity-80 transition">
+                    <div class="img-placeholder h-48 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </div>
+                    <h3 class="display-font text-3xl mb-3 text-orange-400">KAYAK & SNOWBOARD</h3>
+                    <p class="text-gray-400 mb-4">Kış kampları, teknik eğitimler ve freeride macerası.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span>📍 Uludağ & Kartepe</span>
+                    </div>
+                </a>
+
+                <!-- Kürek -->
+                <a href="/kurek.html" class="sport-card p-8 rounded-lg fade-in delay-1 block no-underline hover:opacity-80 transition">
+                    <div class="img-placeholder h-48 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="display-font text-3xl mb-3 text-blue-400">KÜREK</h3>
+                    <p class="text-gray-400 mb-4">Haliç ve Büyükçekmece'de antrenmanlar. Teknik eğitimler ve regata katılımları.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span>📍 Haliç & Büyükçekmece</span>
+                    </div>
+                </a>
+
+                <!-- Buz Sporları -->
+                <a href="/buz-sporlari.html" class="sport-card p-8 rounded-lg fade-in delay-2 block no-underline hover:opacity-80 transition">
+                    <div class="img-placeholder h-48 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                    </div>
+                    <h3 class="display-font text-3xl mb-3 text-orange-400">BUZ SPORLARI</h3>
+                    <p class="text-gray-400 mb-4">Buz pateni ve buz hokeyi. Galleria ve Bağcılar Buz Pisti'nde haftalık seanslar.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span>📍 Galleria & Bağcılar Buz Pisti</span>
+                    </div>
+                </a>
+
+                <!-- Parkour -->
+                <a href="/parkour.html" class="sport-card p-8 rounded-lg fade-in delay-3 block no-underline hover:opacity-80 transition">
+                    <div class="img-placeholder h-48 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="display-font text-3xl mb-3 text-blue-400">PARKOUR</h3>
+                    <p class="text-gray-400 mb-4">Akrobatik ve park hareketleri. Y TÜ Davut-paşa Kampüsü'nde antrenman seansları.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span>📍 Y TÜ Davut-paşa Kampüsü</span>
+                    </div>
+                </a>
+
+                <!-- Yıldız Teker -->
+                <a href="/yildiz-teker.html" class="sport-card p-8 rounded-lg fade-in delay-4 block no-underline hover:opacity-80 transition">
+                    <div class="img-placeholder h-48 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </div>
+                    <h3 class="display-font text-3xl mb-3 text-orange-400">YILDIZ TEKER</h3>
+                    <p class="text-gray-400 mb-4">BMX ve dönermeye. YTÜ Kampüsü ve Maçka'daki özel alanlarında eğitimler.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span>📍 YTÜ Kampüsü & Maçka</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Etkinlikler Section -->
+    <section id="etkinlikler" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="display-font text-6xl mb-4 text-center">YAKLAŞAN ETKİNLİKLER</h2>
+            <p class="text-center text-gray-400 mb-16 text-lg">Seni bekleyen adrenalin dolu programlar</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Event 1 -->
+                <div class="event-card p-8 rounded-lg fade-in delay-1">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded-full text-sm mb-3">TIRMANIŞ</span>
+                            <h3 class="display-font text-3xl mb-2">Boulder Başlangıç Eğitimi</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="display-font text-4xl text-orange-400">15</div>
+                            <div class="text-sm text-gray-400">MART</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Yeni başlayanlar için temel boulder tekniklerini öğreneceğimiz ücretsiz workshop. Tüm ekipmanlar kulüp tarafından sağlanacak.</p>
+                    <div class="flex flex-wrap gap-4 text-sm">
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            14:00 - 17:00
+                        </span>
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Beşiktaş Tırmanış Salonu
+                        </span>
+                    </div>
+                    <button class="btn-secondary w-full mt-6">KAYIT OL</button>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-card p-8 rounded-lg fade-in delay-2">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-orange-500 bg-opacity-20 text-orange-400 rounded-full text-sm mb-3">YAMAÇ PARAŞÜTÜ</span>
+                            <h3 class="display-font text-3xl mb-2">Assos Uçuş Kampı</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="display-font text-4xl text-blue-400">22-24</div>
+                            <div class="text-sm text-gray-400">MART</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">3 günlük Assos kampı. Deneyimli pilotlar eşliğinde tandem uçuşlar ve P1 sertifikası eğitimleri.</p>
+                    <div class="flex flex-wrap gap-4 text-sm">
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            3 Gün / 2 Gece
+                        </span>
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            1.200 TL (Konaklama Dahil)
+                        </span>
+                    </div>
+                    <button class="btn-secondary w-full mt-6">DETAYLAR</button>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="event-card p-8 rounded-lg fade-in delay-3">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded-full text-sm mb-3">DALIŞ</span>
+                            <h3 class="display-font text-3xl mb-2">PADI Open Water Sertifika</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="display-font text-4xl text-orange-400">29</div>
+                            <div class="text-sm text-gray-400">MART</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Havuz ve açık su eğitimleriyle PADI Open Water Diver sertifikası alın. Uluslararası geçerli belgelerle dünyanın her yerinde dalış yapabilirsiniz.</p>
+                    <div class="flex flex-wrap gap-4 text-sm">
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            PADI Sertifikalı
+                        </span>
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            Max 8 Kişi
+                        </span>
+                    </div>
+                    <button class="btn-secondary w-full mt-6">ÖN KAYIT</button>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="event-card p-8 rounded-lg fade-in delay-4">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-orange-500 bg-opacity-20 text-orange-400 rounded-full text-sm mb-3">SOSYAL</span>
+                            <h3 class="display-font text-3xl mb-2">Film Gecesi & Sohbet</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="display-font text-4xl text-blue-400">05</div>
+                            <div class="text-sm text-gray-400">NİSAN</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">"Free Solo" belgeselini birlikte izleyip Alex Honnold'un El Capitan tırmanışını konuşacağız. Pizza ve içecek ikramlarımızla tüm üyeler davetlidir.</p>
+                    <div class="flex flex-wrap gap-4 text-sm">
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
+                            </svg>
+                            Ücretsiz Etkinlik
+                        </span>
+                        <span class="flex items-center text-gray-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            ÖKM Kulüp Odası
+                        </span>
+                    </div>
+                    <button class="btn-secondary w-full mt-6">KATIL</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Galeri Section -->
+    <section id="galeri" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="display-font text-6xl mb-4 text-center">GALERİ</h2>
+            <p class="text-center text-gray-400 mb-16 text-lg">Yaşadığımız anlardan kareler</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer fade-in delay-1"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer fade-in delay-2"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer fade-in delay-3"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer fade-in delay-4"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer fade-in delay-5"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer fade-in delay-6"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer col-span-2 fade-in delay-1"></div>
+                <div class="img-placeholder aspect-square rounded-lg hover:scale-105 transition-transform duration-300 cursor-pointer col-span-2 fade-in delay-2"></div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-secondary">TÜM GALERİYİ GÖR</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Üye Kayıt Section -->
+    <section id="kayit" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="display-font text-6xl mb-4 text-center">ÜYE OL</h2>
+            <p class="text-center text-gray-400 mb-12 text-lg">Ekstrem sporlar ailesine katıl, sınırlarını keşfet</p>
+            
+            <div class="event-card p-8 md:p-12 rounded-lg">
+                <form class="space-y-6" onsubmit="handleSignup(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">Ad</label>
+                            <input type="text" class="form-input rounded" placeholder="Adınız" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">Soyad</label>
+                            <input type="text" class="form-input rounded" placeholder="Soyadınız" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">E-posta</label>
+                        <input type="email" class="form-input rounded" placeholder="ornek@yildiz.edu.tr" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Telefon</label>
+                        <input type="tel" class="form-input rounded" placeholder="0555 123 45 67" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Fakülte/Bölüm</label>
+                        <select class="form-input rounded" required>
+                            <option value="">Seçiniz...</option>
+                            <option>Makina Fakültesi</option>
+                            <option>Elektrik-Elektronik Fakültesi</option>
+                            <option>İnşaat Fakültesi</option>
+                            <option>Kimya-Metalurji Fakültesi</option>
+                            <option>Mimarlık Fakültesi</option>
+                            <option>İktisadi ve İdari Bilimler Fakültesi</option>
+                            <option>Fen-Edebiyat Fakültesi</option>
+                            <option>Diğer</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">İlgilendiğiniz Topluluklarımız (Birden fazla seçebilirsiniz)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 text-blue-500">
+                                <span class="text-sm">Kayak</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 text-blue-500">
+                                <span class="text-sm">Kürek</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 text-blue-500">
+                                <span class="text-sm">Buz Sporları</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 text-blue-500">
+                                <span class="text-sm">Parkour</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 text-blue-500">
+                                <span class="text-sm">Yıldız Teker</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-gray-300">Deneyim Seviyeniz</label>
+                        <select class="form-input rounded" required>
+                            <option value="">Seçiniz...</option>
+                            <option>Hiç deneyimim yok</option>
+                            <option>Başlangıç seviyesi</option>
+                            <option>Orta seviye</option>
+                            <option>İleri seviye</option>
+                        </select>
+                    </div>
+                    
+                    <div class="safety-box rounded-lg">
+                        <h4 class="font-bold text-orange-400 mb-3 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            Güvenlik ve Sorumluluk
+                        </h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Ekstrem sporların doğası gereği risk taşıdığını biliyorum. Etkinliklere katılmadan önce gerekli güvenlik eğitimlerini alacağımı ve kişisel koruyucu ekipmanları kullanacağımı taahhüt ediyorum. Kulübün eğitim ve rehberlik dışındaki sorumlulukları kapsamadığını kabul ediyorum.
+                        </p>
+                        <label class="flex items-start space-x-2 mt-4 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 mt-0.5 text-orange-500" required>
+                            <span class="text-sm">Okudum, anladım ve kabul ediyorum.</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary w-full display-font text-xl" onclick="window.location.href='/member-login.html'">
+                        BAŞVURUYU TAMAMLA
+                    </button>
+                </form>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 mb-4">Sorularınız için:</p>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="mailto:ekstrem@yildiz.edu.tr" class="flex items-center hover:text-blue-400 transition">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        ekstrem@yildiz.edu.tr
+                    </a>
+                    <a href="tel:+902123834444" class="flex items-center hover:text-blue-400 transition">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        0212 383 44 44
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="display-font text-2xl mb-4">YTÜ EKSTREM</h4>
+                    <p class="text-gray-400 text-sm">Yıldız Teknik Üniversitesi Ekstrem Sporlar Topluluğu</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-3">Hızlı Linkler</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#anasayfa" class="hover:text-blue-400 transition">Anasayfa</a></li>
+                        <li><a href="/blog" class="hover:text-blue-400 transition">Blog</a></li>
+                        <li><a href="#topluluklarimiz" class="hover:text-blue-400 transition">Topluluklarımız</a></li>
+                        <li><a href="#kayit" class="hover:text-blue-400 transition">Üye Ol</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-3">İletişim</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>YTÜ Davutpaşa Kampüsü</li>
+                        <li>ÖKM Kulüp Odası</li>
+                        <li>Esenler/İstanbul</li>
+                        <li>ekstrem@yildiz.edu.tr</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-3">Sosyal Medya</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-500 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 YTÜ Ekstrem Sporlar Topluluğu. Tüm hakları saklıdır.</p>
+                <p class="mt-2">Tasarım ve geliştirme: YTÜ Öğrenci Topluluğu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Handle signup form
+        function handleSignup(e) {
+            e.preventDefault();
+            window.location.href = '/member-login.html';
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Profil Dropdown Kontrol
+        function checkUserLogin() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                const userData = JSON.parse(user);
+                const profileBtn = document.getElementById('profileBtn');
+                const panelLink = document.getElementById('panelLink');
+                const profileInitials = document.getElementById('profileInitials');
+                const profileName = document.getElementById('profileName');
+                const profileEmail = document.getElementById('profileEmail');
+                
+                // Göster
+                profileBtn.classList.remove('hidden');
+                profileBtn.classList.add('flex');
+                panelLink.classList.add('hidden');
+                
+                // Bilgileri doldur
+                const initials = (userData.firstName?.charAt(0) || 'U') + (userData.lastName?.charAt(0) || 'S');
+                profileInitials.textContent = initials.toUpperCase();
+                profileName.textContent = userData.firstName + ' ' + userData.lastName;
+                profileEmail.textContent = userData.email;
+            }
+        }
+
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            location.reload();
+        }
+
+        // Dışarıya tıklanırsa menüyü kapat
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.getElementById('profileBtn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (profileBtn && profileMenu && !profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+
+        // Sayfa yüklendiğinde kontrol et
+        window.addEventListener('load', checkUserLogin);
+        checkUserLogin();
+    </script>
+</body>
+</html>

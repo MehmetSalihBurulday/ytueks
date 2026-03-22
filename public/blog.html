@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - YTÜ Ekstrem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/shared.css">
+    <style>
+        /* --- Temel ve Hero Alanı --- */
+        .hero-section {
+            padding: 160px 24px 80px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Arka plan deseni (İsteğe bağlı, ekstrem spor hissiyatı katar) */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 24px;
+            background: rgba(42,125,176,0.1);
+            padding: 8px 16px;
+            border-radius: 30px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--blue);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        html[data-theme="dark"] .hero-section {
+            background: linear-gradient(180deg, #111b22 0%, #0a0f19 100%);
+        }
+        html[data-theme="dark"] .hero-title,
+        html[data-theme="dark"] .hero-title em { color: #fff; }
+        html[data-theme="dark"] .hero-section::before { opacity: 0.1; }
+
+        /* --- Layout --- */
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 1024px) {
+            .blog-container { grid-template-columns: 3fr 1fr; gap: 60px; }
+        }
+
+        /* --- Yan Panel (Yazı Gönder) --- */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .submit-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+        }
+
+        .submit-box:hover { transform: translateY(-3px); }
+
+        html[data-theme="dark"] .submit-box {
+            background: #111b22;
+            border-color: rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .submit-box h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-box form { display: flex; flex-direction: column; gap: 16px; }
+
+        .submit-box input,
+        .submit-box select,
+        .submit-box textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            background: var(--cream);
+            color: var(--ink);
+            transition: all 0.3s;
+        }
+
+        .submit-box input:focus,
+        .submit-box select:focus,
+        .submit-box textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(42,125,176,0.1);
+        }
+
+        html[data-theme="dark"] .submit-box input,
+        html[data-theme="dark"] .submit-box select,
+        html[data-theme="dark"] .submit-box textarea {
+            background: rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .submit-box button {
+            background: var(--blue);
+            color: #fff;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .submit-box button:hover {
+            background: var(--blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(42,125,176,0.3);
+        }
+        
+        .form-message { font-size: 13px; font-weight: 500; margin-top: 10px; }
+
+        /* --- Blog Grid & Kartlar --- */
+        .blog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        html[data-theme="dark"] .blog-card {
+            background: #111b22;
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(42,125,176,0.15);
+            border-color: var(--blue);
+        }
+        
+        html[data-theme="dark"] .blog-card:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+
+        .blog-img {
+            height: 220px;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        html[data-theme="dark"] .blog-img { background: #0a0f19; }
+        
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .blog-img img { transform: scale(1.05); }
+        
+        .blog-category-badge {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: rgba(255,255,255,0.95);
+            color: var(--blue-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        html[data-theme="dark"] .blog-category-badge {
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+        }
+
+        .blog-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex-grow: 1;
+        }
+
+        .blog-meta-top {
+            font-size: 13px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+        
+        html[data-theme="dark"] .author-info { color: #ddd; }
+
+        .author-avatar {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: bold;
+        }
+
+        .blog-title {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--ink);
+            transition: color 0.3s;
+        }
+
+        html[data-theme="dark"] .blog-title { color: #fff; }
+        .blog-card:hover .blog-title { color: var(--blue); }
+
+        .blog-excerpt {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        
+        html[data-theme="dark"] .blog-footer { border-color: rgba(255,255,255,0.05); }
+
+        /* İstatistikler (Görüntülenme, Beğeni, Süre) */
+        .blog-stats {
+            display: flex;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .blog-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .read-more {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.3s;
+        }
+        .blog-card:hover .read-more { gap: 8px; }
+
+        /* --- MODAL (Okuma Ekranı) --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px); display: none; z-index: 10000;
+            align-items: center; justify-content: center;
+            padding: 24px; opacity: 0; transition: opacity 0.3s;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: var(--white);
+            width: 100%; max-width: 850px; height: 90vh;
+            border-radius: var(--radius-lg); 
+            position: relative; 
+            display: flex; flex-direction: column;
+            transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        html[data-theme="dark"] .modal-content { background: #111b22; color: #fff; }
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+        
+        .modal-header-img {
+            width: 100%; height: 250px;
+            object-fit: cover;
+            display: none; /* JS ile kontrol edilecek */
+        }
+
+        .modal-scroll-area {
+            padding: 40px;
+            overflow-y: auto;
+            flex-grow: 1;
+            scroll-behavior: smooth;
+        }
+
+        .modal-close {
+            position: absolute; top: 16px; right: 16px;
+            background: rgba(255,255,255,0.9); border: none; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 24px; color: var(--ink);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 10;
+            transition: transform 0.3s;
+        }
+        .modal-close:hover { transform: rotate(90deg); }
+        html[data-theme="dark"] .modal-close { background: rgba(0,0,0,0.6); color: #fff; }
+
+        #modalBlogTitle { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin-bottom: 24px; padding-right: 40px;}
+        
+        #modalBlogMeta { 
+            display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+            padding-bottom: 24px; margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        html[data-theme="dark"] #modalBlogMeta { border-color: rgba(255,255,255,0.1); }
+
+        .modal-author { display: flex; align-items: center; gap: 12px; }
+        .modal-author-details { display: flex; flex-direction: column; }
+        .modal-author-name { font-weight: 700; color: var(--ink); font-size: 15px;}
+        html[data-theme="dark"] .modal-author-name { color: #fff; }
+        .modal-date-time { color: var(--muted); font-size: 13px; }
+
+        #modalBlogContent { 
+            font-size: 17px; line-height: 1.9; color: var(--ink); 
+            white-space: pre-wrap; font-family: 'DM Sans', sans-serif;
+        }
+        html[data-theme="dark"] #modalBlogContent { color: #e2e8f0; }
+
+        /* Modal Alt Etkileşim Çubuğu (Like & Share) */
+        .modal-action-bar {
+            padding: 16px 40px;
+            background: var(--cream);
+            border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        html[data-theme="dark"] .modal-action-bar { background: #0a0f19; border-color: rgba(255,255,255,0.1); }
+
+        .action-btn {
+            display: flex; align-items: center; gap: 8px;
+            background: transparent; border: 1px solid var(--border);
+            padding: 8px 16px; border-radius: 20px; cursor: pointer;
+            font-weight: 600; font-size: 14px; color: var(--ink);
+            transition: all 0.2s;
+        }
+        html[data-theme="dark"] .action-btn { color: #fff; border-color: rgba(255,255,255,0.2); }
+        
+        .action-btn:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        html[data-theme="dark"] .action-btn:hover { background: rgba(255,255,255,0.1); }
+        
+        .action-btn.liked { color: #ef4444; border-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        
+        /* Toast Bildirimi */
+        .toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--ink); color: #fff; padding: 12px 24px; border-radius: 30px;
+            font-size: 14px; font-weight: 500; opacity: 0; transition: all 0.3s; z-index: 20000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    </style>
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <section class="hero-section">
+        <div class="hero-eyebrow">Topluluk Hikayeleri</div>
+        <h1 class="hero-title">Ekstrem <em>Blog</em></h1>
+        <p class="hero-subtitle">Deneyimlerini paylaş, tüyolar al veya yeni başlayanlar için kendi yolculuğunu anlat. Burası tüm topluluğumuzun ortak günlüğü.</p>
+    </section>
+
+    <div class="blog-container" id="blogContainer">
+        <div class="blog-main">
+            <div class="blog-list" id="blogGrid">
+                <div style="padding:40px; color:var(--muted); text-align:center; grid-column: 1/-1;">
+                    Topluluk hikayeleri yükleniyor... 🏂🚴
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="submit-box">
+                <h3>Sen de Yaz! ✍️</h3>
+                <p style="font-size:14px; color:var(--muted); margin-bottom:20px;">Deneyimlerini toplulukla paylaşmak için yazını gönder, onaylandıktan sonra yayınlansın.</p>
+                <form id="publicBlogForm">
+                    <div style="display: flex; gap:12px;">
+                        <input type="text" id="pFirstName" placeholder="Adınız" required>
+                        <input type="text" id="pLastName" placeholder="Soyadınız" required>
+                    </div>
+                    <input type="email" id="pEmail" placeholder="E-posta Adresi" required>
+                    <select id="pCategory" required>
+                        <option value="" disabled selected>Kategori Seçin</option>
+                        <option value="BISIKLET">Bisiklet</option>
+                        <option value="KIS_SPORLARI">Kış Sporları</option>
+                        <option value="KUREK">Kürek</option>
+                        <option value="WING_CHUN">Wing Chun</option>
+                        <option value="PARKOUR">Parkour</option>
+                        <option value="YILDIZ_TEKER">Yıldız Teker</option>
+                        <option value="DIGER">Diğer / Genel</option>
+                    </select>
+                    <input type="text" id="pTitle" placeholder="Yazı Başlığı" required>
+                    <textarea id="pContent" rows="5" placeholder="Yazı İçeriği... (En az 100 kelime önerilir)" required></textarea>
+                    <button type="submit">İçeriği Gönder</button>
+                    <div id="submitMessage" class="form-message"></div>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <div class="modal-overlay" id="blogModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModalClick()">×</button>
+            <img id="modalHeaderImg" class="modal-header-img" src="" alt="Blog Cover">
+            
+            <div class="modal-scroll-area" id="modalScroll">
+                <h2 id="modalBlogTitle">Başlık</h2>
+                <div id="modalBlogMeta">
+                    </div>
+                <div id="modalBlogContent">İçerik</div>
+            </div>
+
+            <div class="modal-action-bar">
+                <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+                    🤍 <span id="likeCountTxt">0</span> Beğeni
+                </button>
+                <button class="action-btn" onclick="shareBlog()">
+                    🔗 Paylaş
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Mesaj</div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="/darkmode.js"></script>
+    <script src="/navbar.js"></script>
+    <script src="/footer.js"></script>
+
+    <script>
+        const categoryIcons = { 'BISIKLET': '🚴', 'KIS_SPORLARI': '🏂', 'KUREK': '🚣', 'WING_CHUN': '🥋', 'PARKOUR': '🤸', 'YILDIZ_TEKER': '🛼', 'DIGER': '📝' };
+        const categoryNames = { 'BISIKLET': 'Bisiklet', 'KIS_SPORLARI': 'Kış Sporları', 'KUREK': 'Kürek', 'WING_CHUN': 'Wing Chun', 'PARKOUR': 'Parkour', 'YILDIZ_TEKER': 'Yıldız Teker', 'DIGER': 'Genel' };
+        
+        let blogCache = [];
+        let currentBlogIndex = -1;
+        let likedBlogs = new Set(); // Sadece UI için tutulan beğeni durumu
+
+        // Kelime sayısına göre okuma süresi hesaplama
+        function calculateReadTime(text) {
+            const wordsPerMinute = 200;
+            const words = text ? text.trim().split(/\s+/).length : 0;
+            const minutes = Math.ceil(words / wordsPerMinute);
+            return minutes > 0 ? minutes : 1;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        async function fetchBlogs() {
+            try {
+                const response = await fetch('/api/blog?limit=30');
+                const data = await response.json();
+                const blogs = data.blogs || [];
+                blogCache = blogs;
+                const grid = document.getElementById('blogGrid');
+                
+                if (blogs.length === 0) {
+                    grid.innerHTML = '<div style="padding:40px; color:var(--muted); text-align:center; grid-column: 1/-1;">Henüz yayınlanmış yazı bulunmuyor. İlk sen ol!</div>';
+                    return;
+                }
+
+                grid.innerHTML = blogs.map((blog, index) => {
+                    const date = new Date(blog.createdAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+                    const icon = categoryIcons[blog.category] || '📝';
+                    const catName = categoryNames[blog.category] || 'Blog';
+                    const excerpt = blog.excerpt || (blog.content ? blog.content.substring(0, 120) + '...' : '');
+                    
+                    const fName = blog.author ? blog.author.firstName : (blog.guestAuthor ? blog.guestAuthor.split(' ')[0] : 'Anonim');
+                    const lName = blog.author ? blog.author.lastName : (blog.guestAuthor ? blog.guestAuthor.split(' ').slice(1).join(' ') : '');
+                    const authorFull = `${fName} ${lName}`.trim();
+                    const initials = fName.charAt(0) + (lName ? lName.charAt(0) : '');
+
+                    // API'den veri gelmediği senaryo için rastgele/mock istatistikler (Gerçek veriye geçince blog.views vs olarak değiştirilebilir)
+                    const views = blog.views || Math.floor(Math.random() * 300) + 50; 
+                    const likes = blog.likes || Math.floor(Math.random() * 50) + 5;
+                    const readTime = calculateReadTime(blog.content);
+                    
+                    // Veriyi karta gömme (Modal'da kullanmak için)
+                    blog.mockViews = views;
+                    blog.mockLikes = likes;
+                    blog.mockReadTime = readTime;
+
+                    return `
+                        <div class="blog-card" onclick="openBlog(${index})">
+                            <div class="blog-img">
+                                ${blog.thumbnail ? `<img src="${blog.thumbnail}" alt="${blog.title}">` : `<span style="opacity:0.2; font-size: 100px;">${icon}</span>`}
+                                <div class="blog-category-badge">${icon} ${catName}</div>
+                            </div>
+                            <div class="blog-body">
+                                <div class="blog-meta-top">
+                                    <div class="author-info">
+                                        <div class="author-avatar">${initials}</div>
+                                        <span>${authorFull}</span>
+                                    </div>
+                                    <span>${date}</span>
+                                </div>
+                                <h3 class="blog-title">${blog.title}</h3>
+                                <p class="blog-excerpt">${excerpt}</p>
+                                <div class="blog-footer">
+                                    <div class="blog-stats">
+                                        <span title="Görüntülenme">👁️ ${views}</span>
+                                        <span title="Beğeni">🤍 ${likes}</span>
+                                        <span title="Okuma Süresi">⏱️ ${readTime} dk</span>
+                                    </div>
+                                    <span class="read-more">Oku →</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) { 
+                document.getElementById('blogGrid').innerHTML = '<div style="color:red; margin-top:20px; text-align:center;">İçerikler yüklenirken bir hata oluştu.</div>'; 
+            }
+        }
+
+        window.openBlog = function(index) {
+            const blog = blogCache[index];
+            if (!blog) return;
+            currentBlogIndex = index;
+
+            // Thumbnail varsa header resmi olarak göster
+            const headerImg = document.getElementById('modalHeaderImg');
+            if(blog.thumbnail) {
+                headerImg.src = blog.thumbnail;
+                headerImg.style.display = 'block';
+            } else {
+                headerImg.style.display = 'none';
+            }
+
+            document.getElementById('modalBlogTitle').textContent = blog.title;
+            
+            const date = new Date(blog.createdAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+            const fName = blog.author ? blog.author.firstName : (blog.guestAuthor ? blog.guestAuthor.split(' ')[0] : 'Anonim');
+            const lName = blog.author ? blog.author.lastName : (blog.guestAuthor ? blog.guestAuthor.split(' ').slice(1).join(' ') : '');
+            const initials = fName.charAt(0) + (lName ? lName.charAt(0) : '');
+            const cat = categoryNames[blog.category] || 'Genel';
+            const icon = categoryIcons[blog.category] || '📝';
+
+            document.getElementById('modalBlogMeta').innerHTML = `
+                <div class="modal-author">
+                    <div class="author-avatar" style="width:40px; height:40px; font-size:16px;">${initials}</div>
+                    <div class="modal-author-details">
+                        <span class="modal-author-name">${fName} ${lName}</span>
+                        <span class="modal-date-time">${date} • ${blog.mockReadTime} dk okuma</span>
+                    </div>
+                </div>
+                <div style="margin-left: auto; background: var(--cream); padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight:600; color: var(--blue);">
+                    ${icon} ${cat}
+                </div>
+            `;
+            
+            document.getElementById('modalBlogContent').textContent = blog.content;
+            
+            // Beğeni Butonu Durumu
+            const likeBtn = document.getElementById('likeBtn');
+            const isLiked = likedBlogs.has(index);
+            const currentLikes = isLiked ? blog.mockLikes + 1 : blog.mockLikes;
+            document.getElementById('likeCountTxt').textContent = currentLikes;
+            
+            if(isLiked) {
+                likeBtn.classList.add('liked');
+                likeBtn.innerHTML = `❤️ <span id="likeCountTxt">${currentLikes}</span> Beğeni`;
+            } else {
+                likeBtn.classList.remove('liked');
+                likeBtn.innerHTML = `🤍 <span id="likeCountTxt">${currentLikes}</span> Beğeni`;
+            }
+            
+            // Scroll'u en başa al
+            document.getElementById('modalScroll').scrollTop = 0;
+
+            const modal = document.getElementById('blogModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden';
+            
+            // Görüntülenme sayısını artırma simülasyonu
+            blog.mockViews++; 
+        }
+
+        window.toggleLike = function() {
+            if(currentBlogIndex === -1) return;
+            const btn = document.getElementById('likeBtn');
+            const blog = blogCache[currentBlogIndex];
+            
+            if(likedBlogs.has(currentBlogIndex)) {
+                likedBlogs.delete(currentBlogIndex);
+                btn.classList.remove('liked');
+                btn.innerHTML = `🤍 <span id="likeCountTxt">${blog.mockLikes}</span> Beğeni`;
+            } else {
+                likedBlogs.add(currentBlogIndex);
+                btn.classList.add('liked');
+                btn.innerHTML = `❤️ <span id="likeCountTxt">${blog.mockLikes + 1}</span> Beğeni`;
+                showToast("Yazıyı beğendiniz! ❤️");
+            }
+        }
+
+        window.shareBlog = function() {
+            // Gerçek bir URL yapısı varsa buraya eklenebilir. Şimdilik domaini kopyalıyor varsayalım.
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("Blog bağlantısı kopyalandı! 🔗");
+            });
+        }
+
+        window.closeModal = function(e) { if (e.target.id === 'blogModal') closeModalClick(); }
+        window.closeModalClick = function() {
+            const modal = document.getElementById('blogModal');
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+            document.body.style.overflow = '';
+            currentBlogIndex = -1;
+        }
+
+        document.getElementById('publicBlogForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const m = document.getElementById('submitMessage');
+            try {
+                const response = await fetch('/api/blog/public', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        firstName: document.getElementById('pFirstName').value, lastName: document.getElementById('pLastName').value,
+                        email: document.getElementById('pEmail').value, category: document.getElementById('pCategory').value,
+                        title: document.getElementById('pTitle').value, content: document.getElementById('pContent').value
+                    })
+                });
+                const data = await response.json();
+                if (!response.ok) { 
+                    m.textContent = data.message || 'Gönderim başarısız.'; 
+                    m.style.color = '#ef4444'; 
+                    return; 
+                }
+                m.textContent = 'Yazınız başarıyla alındı! Yönetici onayından sonra yayınlanacaktır. 🎉'; 
+                m.style.color = '#10b981';
+                document.getElementById('publicBlogForm').reset();
+                setTimeout(() => { m.textContent = ''; }, 5000);
+            } catch (err) { 
+                m.textContent = 'Bağlantı hatası oluştu.'; 
+                m.style.color = '#ef4444'; 
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', fetchBlogs);
+    </script>
+</body>
+</html>

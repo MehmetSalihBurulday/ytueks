@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlik Yönetimi — Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sky: #C8E8F5; --sky-mid: #A8D4EC; --sky-deep: #6FB5D8;
+            --blue: #2A7DB0; --blue-dark: #1A5A82;
+            --white: #FAFCFE; --cream: #F2F7FA;
+            --ink: #0D2233; --ink-mid: #2C4A5E; --muted: #7A9AAD;
+            --border: rgba(42,125,176,0.15);
+            --green: #27ae60; --red: #e74c3c; --orange: #f39c12;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+        /* ── Top Bar ── */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 40px;
+            background: rgba(250,252,254,0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(42,125,176,0.08);
+        }
+        .topbar-left { display: flex; align-items: center; gap: 16px; }
+        .topbar-left a { text-decoration: none; color: var(--ink-mid); font-size: 13px; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+        .topbar-left a:hover { color: var(--blue); }
+        .topbar-left h1 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+        .topbar-right { display: flex; gap: 12px; align-items: center; }
+        .topbar-user { font-size: 13px; color: var(--muted); }
+
+        /* ── Layout ── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 32px 40px; }
+
+        /* ── Tabs ── */
+        .tabs { display: flex; gap: 4px; margin-bottom: 32px; background: var(--white); border-radius: 12px; padding: 4px; border: 1px solid var(--border); width: fit-content; }
+        .tab { padding: 10px 24px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; color: var(--ink-mid); border: none; background: none; }
+        .tab.active { background: var(--blue); color: white; }
+        .tab:hover:not(.active) { background: var(--cream); }
+
+        /* ── Panel ── */
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        /* ── Form ── */
+        .form-card {
+            background: var(--white); border-radius: 16px; padding: 40px;
+            border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(42,125,176,0.06);
+        }
+        .form-card h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+        .form-card .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px;
+            font-family: inherit; font-size: 14px; color: var(--ink);
+            transition: border-color 0.2s, box-shadow 0.2s; background: var(--white);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(42,125,176,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-actions { display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end; }
+
+        .btn {
+            padding: 12px 28px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s; border: none;
+        }
+        .btn-primary { background: var(--blue); color: white; }
+        .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+        .btn-secondary { background: var(--cream); color: var(--ink-mid); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--white); border-color: var(--blue); color: var(--blue); }
+        .btn-danger { background: var(--red); color: white; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-sm { padding: 8px 16px; font-size: 12px; }
+        .btn-icon { display: inline-flex; align-items: center; gap: 6px; }
+
+        /* ── Events Table ── */
+        .events-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .events-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; }
+        .search-box { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; }
+        .search-box input { border: none; outline: none; font-family: inherit; font-size: 14px; color: var(--ink); background: transparent; width: 200px; }
+
+        .events-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(42,125,176,0.06); }
+        .events-table thead { background: var(--cream); }
+        .events-table th { padding: 14px 20px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+        .events-table td { padding: 16px 20px; font-size: 14px; border-bottom: 1px solid rgba(42,125,176,0.06); vertical-align: middle; }
+        .events-table tr:last-child td { border-bottom: none; }
+        .events-table tr:hover td { background: rgba(200,232,245,0.15); }
+
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; }
+        .badge-active { background: rgba(39,174,96,0.1); color: var(--green); }
+        .badge-inactive { background: rgba(231,76,60,0.1); color: var(--red); }
+        .badge-category { background: rgba(42,125,176,0.1); color: var(--blue); }
+
+        .actions-cell { display: flex; gap: 8px; }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed; bottom: 32px; right: 32px; padding: 16px 24px;
+            border-radius: 12px; font-size: 14px; font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            transform: translateY(120px); opacity: 0; transition: all 0.3s ease; z-index: 1000;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast-success { background: var(--green); color: white; }
+        .toast-error { background: var(--red); color: white; }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(13,34,51,0.5); backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center; z-index: 500;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal { background: var(--white); border-radius: 16px; padding: 32px; max-width: 480px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .modal h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 12px; }
+        .modal p { font-size: 14px; color: var(--ink-mid); line-height: 1.6; margin-bottom: 24px; }
+        .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+        /* ── Empty state ── */
+        .empty-state { text-align: center; padding: 80px 20px; }
+        .empty-state .icon { font-size: 64px; margin-bottom: 16px; }
+        .empty-state h3 { font-size: 20px; color: var(--ink); margin-bottom: 8px; }
+        .empty-state p { font-size: 14px; color: var(--muted); }
+
+        /* ── Auth gate ── */
+        .auth-gate { display: flex; align-items: center; justify-content: center; min-height: 80vh; }
+        .auth-gate .form-card { text-align: center; max-width: 400px; }
+        .auth-gate .form-card .icon { font-size: 48px; margin-bottom: 16px; }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .topbar { padding: 12px 20px; }
+            .container { padding: 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .events-table { font-size: 13px; }
+            .events-table th, .events-table td { padding: 10px 12px; }
+            .tabs { flex-wrap: wrap; }
+        }
+    </style>
+    <script src="/darkmode.js"></script>
+</head>
+<body>
+
+    <!-- Auth Gate (admin değilse gösterilir) -->
+    <div id="authGate" class="auth-gate" style="display: none;">
+        <div class="form-card">
+            <div class="icon">🔒</div>
+            <h2>Yetkisiz Erişim</h2>
+            <p class="subtitle">Bu sayfaya erişmek için admin yetkiniz olması gerekiyor.</p>
+            <div class="form-actions" style="justify-content: center;">
+                <a href="/member-login.html" class="btn btn-primary">Giriş Yap</a>
+                <a href="/" class="btn btn-secondary">Ana Sayfa</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana İçerik (admin ise gösterilir) -->
+    <div id="mainContent" style="display: none;">
+        <div class="topbar">
+            <div class="topbar-left">
+                <a href="/member-panel.html">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Panele Dön
+                </a>
+                <h1>Etkinlik Yönetimi</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-user" id="adminName"></span>
+                <a href="/" class="btn btn-secondary btn-sm">Siteye Git</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-tab="list">Etkinlik Listesi</button>
+                <button class="tab" data-tab="create">Yeni Etkinlik</button>
+            </div>
+
+            <!-- Etkinlik Listesi -->
+            <div id="listPanel" class="panel active">
+                <div class="events-header">
+                    <h2>Tüm Etkinlikler</h2>
+                    <div class="search-box">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchInput" placeholder="Etkinlik ara...">
+                    </div>
+                </div>
+
+                <div id="eventsTableWrapper">
+                    <table class="events-table">
+                        <thead>
+                            <tr>
+                                <th>Etkinlik</th>
+                                <th>Kategori</th>
+                                <th>Tarih</th>
+                                <th>Konum</th>
+                                <th>Kapasite</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="icon">📅</div>
+                    <h3>Henüz etkinlik yok</h3>
+                    <p>İlk etkinliğinizi oluşturmak için "Yeni Etkinlik" sekmesine geçin.</p>
+                </div>
+            </div>
+
+            <!-- Etkinlik Oluştur / Düzenle -->
+            <div id="createPanel" class="panel">
+                <div class="form-card">
+                    <h2 id="formTitle">Yeni Etkinlik Oluştur</h2>
+                    <p class="subtitle" id="formSubtitle">Etkinlik bilgilerini doldurun. Üyeler etkinlikler sayfasında bu bilgileri görecek.</p>
+
+                    <form id="eventForm">
+                        <input type="hidden" id="editEventId">
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Etkinlik Adı *</label>
+                                <input type="text" id="eventTitle" required placeholder="örn. Kış Kampı 2026">
+                            </div>
+                            <div class="form-group">
+                                <label>Kategori</label>
+                                <select id="eventCategory">
+                                    <option value="Genel">Genel</option>
+                                    <option value="Kayak">Kayak</option>
+                                    <option value="Kürek">Kürek</option>
+                                    <option value="Buz Sporları">Buz Sporları</option>
+                                    <option value="Parkour">Parkour</option>
+                                    <option value="Wing Chun">Wing Chun</option>
+                                    <option value="Yıldız Teker">Yıldız Teker</option>
+                                    <option value="Flow Arts">Flow Arts</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Konum</label>
+                                <input type="text" id="eventLocation" placeholder="örn. YTÜ Davutpaşa Kampüsü">
+                            </div>
+                            <div class="form-group">
+                                <label>Başlangıç Tarihi *</label>
+                                <input type="datetime-local" id="eventDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Bitiş Tarihi</label>
+                                <input type="datetime-local" id="eventEndDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Kapasite (0 = Sınırsız)</label>
+                                <input type="number" id="eventCapacity" min="0" value="0" placeholder="0">
+                            </div>
+                            <div class="form-group full">
+                                <label>Açıklama</label>
+                                <textarea id="eventDescription" placeholder="Etkinlik hakkında detaylı bilgi yazın..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">Temizle</button>
+                            <button type="submit" class="btn btn-primary btn-icon" id="submitBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Etkinlik Oluştur
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal">
+            <h3>Etkinliği Sil</h3>
+            <p id="deleteModalText">Bu etkinliği silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">İptal</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        const API_BASE = '/api/events';
+        let allEvents = [];
+        let deleteTargetId = null;
+
+        // ── Auth Check ──
+        function checkAdminAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+
+            if (!token || !user) {
+                document.getElementById('authGate').style.display = 'flex';
+                return false;
+            }
+
+            const userData = JSON.parse(user);
+            const adminRoles = ['super_admin', 'community_admin_kayak', 'community_admin_kurek',
+                'community_admin_buz_sporlari', 'community_admin_parkour',
+                'community_admin_wing_chun', 'community_admin_yildiz_teker', 'community_admin_flow_arts', 'community_admin_genel'];
+
+            if (!adminRoles.includes(userData.role)) {
+                document.getElementById('authGate').style.display = 'flex';
+                return false;
+            }
+
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('adminName').textContent = `${userData.firstName} ${userData.lastName}`;
+            return true;
+        }
+
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        // ── Tabs ──
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab + 'Panel').classList.add('active');
+            });
+        });
+
+        // ── Load Events ──
+        async function loadEvents() {
+            try {
+                const res = await fetch(API_BASE);
+                const data = await res.json();
+                allEvents = data.events || [];
+                renderEvents(allEvents);
+            } catch (err) {
+                showToast('Etkinlikler yüklenemedi', 'error');
+            }
+        }
+
+        // ── Render ──
+        function renderEvents(events) {
+            const tbody = document.getElementById('eventsBody');
+            const empty = document.getElementById('emptyState');
+            const wrapper = document.getElementById('eventsTableWrapper');
+
+            if (!events.length) {
+                wrapper.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            wrapper.style.display = 'block';
+            empty.style.display = 'none';
+
+            tbody.innerHTML = events.map(ev => {
+                const date = new Date(ev.date);
+                const dateStr = date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
+                const timeStr = date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                const isPast = date < new Date();
+                const capText = ev.capacity === 0 ? 'Sınırsız' : `${ev.registeredCount || 0}/${ev.capacity}`;
+
+                return `<tr>
+                    <td><strong>${escapeHtml(ev.title)}</strong></td>
+                    <td><span class="badge badge-category">${escapeHtml(ev.category)}</span></td>
+                    <td>${dateStr}<br><small style="color:var(--muted)">${timeStr}</small></td>
+                    <td>${escapeHtml(ev.location || '—')}</td>
+                    <td>${capText}</td>
+                    <td><span class="badge ${ev.isActive && !isPast ? 'badge-active' : 'badge-inactive'}">${ev.isActive && !isPast ? 'Aktif' : isPast ? 'Geçmiş' : 'Pasif'}</span></td>
+                    <td class="actions-cell">
+                        <button class="btn btn-secondary btn-sm" onclick="editEvent(${ev.id})">Düzenle</button>
+                        <button class="btn btn-danger btn-sm" onclick="openDeleteModal(${ev.id}, '${escapeHtml(ev.title)}')">Sil</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ── Search ──
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const filtered = allEvents.filter(ev =>
+                ev.title.toLowerCase().includes(q) ||
+                ev.category.toLowerCase().includes(q) ||
+                (ev.location || '').toLowerCase().includes(q)
+            );
+            renderEvents(filtered);
+        });
+
+        // ── Create / Update ──
+        document.getElementById('eventForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('editEventId').value;
+            const isEdit = !!editId;
+
+            const body = {
+                title: document.getElementById('eventTitle').value.trim(),
+                description: document.getElementById('eventDescription').value.trim(),
+                category: document.getElementById('eventCategory').value,
+                date: document.getElementById('eventDate').value,
+                endDate: document.getElementById('eventEndDate').value || null,
+                location: document.getElementById('eventLocation').value.trim(),
+                capacity: parseInt(document.getElementById('eventCapacity').value) || 0
+            };
+
+            if (!body.title || !body.date) {
+                showToast('Başlık ve tarih zorunlu', 'error');
+                return;
+            }
+
+            try {
+                const url = isEdit ? `${API_BASE}/${editId}` : API_BASE;
+                const method = isEdit ? 'PUT' : 'POST';
+
+                const res = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.message || 'Hata oluştu');
+                }
+
+                showToast(isEdit ? 'Etkinlik güncellendi' : 'Etkinlik oluşturuldu', 'success');
+                resetForm();
+                loadEvents();
+
+                // Liste sekmesine geç
+                document.querySelector('[data-tab="list"]').click();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        });
+
+        // ── Edit ──
+        function editEvent(id) {
+            const ev = allEvents.find(e => e.id === id);
+            if (!ev) return;
+
+            document.getElementById('editEventId').value = ev.id;
+            document.getElementById('eventTitle').value = ev.title;
+            document.getElementById('eventDescription').value = ev.description || '';
+            document.getElementById('eventCategory').value = ev.category;
+            document.getElementById('eventLocation').value = ev.location || '';
+            document.getElementById('eventCapacity').value = ev.capacity || 0;
+
+            if (ev.date) {
+                document.getElementById('eventDate').value = new Date(ev.date).toISOString().slice(0, 16);
+            }
+            if (ev.endDate) {
+                document.getElementById('eventEndDate').value = new Date(ev.endDate).toISOString().slice(0, 16);
+            }
+
+            document.getElementById('formTitle').textContent = 'Etkinlik Düzenle';
+            document.getElementById('formSubtitle').textContent = `"${ev.title}" etkinliğini düzenliyorsunuz.`;
+            document.getElementById('submitBtn').innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                Güncelle
+            `;
+
+            document.querySelector('[data-tab="create"]').click();
+        }
+
+        // ── Delete ──
+        function openDeleteModal(id, title) {
+            deleteTargetId = id;
+            document.getElementById('deleteModalText').textContent = `"${title}" etkinliğini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.`;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            document.getElementById('deleteModal').classList.remove('show');
+        }
+
+        async function confirmDelete() {
+            if (!deleteTargetId) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/${deleteTargetId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+
+                if (!res.ok) throw new Error('Silinemedi');
+
+                showToast('Etkinlik silindi', 'success');
+                closeDeleteModal();
+                loadEvents();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        // ── Reset Form ──
+        function resetForm() {
+            document.getElementById('eventForm').reset();
+            document.getElementById('editEventId').value = '';
+            document.getElementById('formTitle').textContent = 'Yeni Etkinlik Oluştur';
+            document.getElementById('formSubtitle').textContent = 'Etkinlik bilgilerini doldurun. Üyeler etkinlikler sayfasında bu bilgileri görecek.';
+            document.getElementById('submitBtn').innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Etkinlik Oluştur
+            `;
+        }
+
+        // ── Toast ──
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = `toast toast-${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ── Escape HTML ──
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ── Init ──
+        if (checkAdminAuth()) {
+            loadEvents();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bisiklet - YTÜ Spor Toplulukları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sky: #C8E8F5; --sky-mid: #A8D4EC; --sky-deep: #6FB5D8; --blue: #2A7DB0; --blue-dark: #1A5A82;
+            --white: #FAFCFE; --cream: #F2F7FA; --ink: #0D2233; --ink-mid: #2C4A5E; --muted: #7A9AAD; --border: rgba(42,125,176,0.15);
+        }
+
+        html { scroll-behavior: smooth; } body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+        .hero { margin-top: 110px; padding: 100px 56px; text-align: center; background: linear-gradient(160deg, var(--sky) 0%, var(--sky-mid) 100%); min-height: 500px; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 700; color: var(--ink); margin-bottom: 24px; }
+        .hero p { font-size: 18px; color: var(--ink-mid); margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        section { padding: 80px 56px; }
+        section h2 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: var(--ink); margin-bottom: 40px; }
+        section h2 em { font-style: italic; color: var(--blue); }
+        .section-intro { font-size: 16px; color: var(--ink-mid); line-height: 1.8; max-width: 900px; margin-bottom: 48px; }
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-bottom: 80px; }
+        .content-grid h3 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+        .content-grid p { font-size: 15px; color: var(--ink-mid); line-height: 1.8; margin-bottom: 16px; }
+        .feature-list { list-style: none; margin: 32px 0; }
+        .feature-list li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--ink-mid); }
+        .feature-list li::before { content: '✓ '; color: var(--blue); font-weight: bold; margin-right: 8px; }
+        .image-placeholder { background: linear-gradient(160deg, var(--sky) 0%, var(--sky-mid) 100%); height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 120px; color: rgba(255,255,255,0.3); }
+        .highlight-section { background: var(--cream); }
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 48px 0; }
+        .stat-card { text-align: center; padding: 32px 20px; background: var(--white); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(42,125,176,0.06); }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+        .stat-label { font-size: 13px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+        .event-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+        .event-card { background: var(--white); border-radius: 16px; border: 1px solid var(--border); padding: 40px 32px; box-shadow: 0 4px 24px rgba(42,125,176,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+        .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(42,125,176,0.12); }
+        .event-card .card-icon { font-size: 48px; margin-bottom: 20px; }
+        .event-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+        .event-card p { font-size: 14px; color: var(--ink-mid); line-height: 1.7; }
+@media (max-width: 1024px) { .stats-row { grid-template-columns: 1fr 1fr; }   .event-cards { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) { .hero { margin-top: 90px; padding: 60px 28px; }   section { padding: 60px 28px; }   .content-grid { grid-template-columns: 1fr; gap: 40px; } }
+    </style>
+    <script src="/darkmode.js"></script>
+    <link rel="stylesheet" href="/shared.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <script src="/navbar.js"></script>
+
+    <section class="hero">
+        <h1>🚴 Bisiklet</h1>
+        <p>Yol ve dağ bisikletiyle İstanbul'un ormanlarını keşfet, sınırlarını zorla.</p>
+        <p style="font-size: 14px; margin-top: 16px;">Cross-country'den enduro'ya, şehir içi sürüşlerden uzun rotalara kadar her seviyede bisikletçiyi bir araya getiren aktif bir topluluk.</p>
+    </section>
+
+    <!-- Rakamlar -->
+    <section class="highlight-section">
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Aktif Üye</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Haftalık KM</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Rota Bölgesi</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Pedal Tutkusu</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hakkımızda -->
+    <section>
+        <h2>Hakkımızda <em>Bisiklet</em></h2>
+        <p class="section-intro">
+            YTÜ Bisiklet topluluğu, yol bisikleti ve dağ bisikleti branşlarında İstanbul'un eşsiz doğasını keşfetmeyi amaçlayan bir spor topluluğudur. Her seviyeden bisikletçiye açık olan topluluk, düzenli sürüşler ve eğitimlerle üyelerinin gelişimine katkı sağlar.
+        </p>
+
+        <div class="content-grid">
+            <div>
+                <h3>Topluluk Ruhu</h3>
+                <p>Bisiklet topluluğu, sporun bireysel doğasını kolektif bir deneyime dönüştürür. Birlikte pedal çevirmenin verdiği motivasyon, tek başına ulaşılması zor mesafeleri mümkün kılar.</p>
+                <p>Başlangıç seviyesinden ileri seviyeye kadar her bisikletçi topluluğun bir parçası olabilir. Deneyimli üyeler yeni katılanlara rehberlik eder, teknik bilgi paylaşımı yapılır.</p>
+                <p>Topluluk, bisiklet kültürünü kampüste yaygınlaştırmayı ve sürdürülebilir ulaşım bilincini artırmayı da hedefler.</p>
+            </div>
+            <div class="image-placeholder">🚴</div>
+        </div>
+    </section>
+
+    <!-- Rotalar -->
+    <section class="highlight-section">
+        <h2>Rotalarımız & <em>Sürüş Alanları</em></h2>
+        <p class="section-intro">
+            İstanbul'un eşsiz coğrafyası, bisiklet topluluğuna farklı türde rotalar sunar. Ormanlardan sahil yollarına, şehir içi parkurlardan dağ patikalarına kadar geniş bir rota yelpazesi.
+        </p>
+
+        <div class="content-grid">
+            <div class="image-placeholder">🌲</div>
+            <div>
+                <h3>Belgrad Ormanı</h3>
+                <p>Haftalık sürüşlerin ana rotası olan Belgrad Ormanı, hem yol bisikleti hem de MTB için ideal patikalar sunar. Ortalama 30 km'lik turlarla doğanın içinde pedal çevirme keyfi.</p>
+                <ul class="feature-list">
+                    <li>Her Pazar sabah 08:00 düzenli sürüş</li>
+                    <li>Ortalama 30 km rota mesafesi</li>
+                    <li>Yol ve arazi bisikletine uygun parkurlar</li>
+                    <li>Seviyeye göre tempo grupları</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div>
+                <h3>Aydos Ormanı</h3>
+                <p>Anadolu yakasının en popüler MTB bölgelerinden biri. Teknik iniş-çıkışlar, doğal engeller ve zorlu patikalarıyla dağ bisikleti severlerin vazgeçilmez rotası.</p>
+                <ul class="feature-list">
+                    <li>Teknik MTB parkurları</li>
+                    <li>İniş-çıkış ve viraj teknikleri çalışması</li>
+                    <li>Cross-country ve enduro rotaları</li>
+                </ul>
+            </div>
+            <div class="image-placeholder">⛰️</div>
+        </div>
+    </section>
+
+    <!-- Eğitim -->
+    <section>
+        <h2>Eğitim & <em>Teknik Gelişim</em></h2>
+        <p class="section-intro">
+            Topluluk, bisiklet sürüşünü yalnızca hobi olarak değil, teknik bir spor dalı olarak ele alır. Düzenli eğitimlerle üyelerin becerilerini geliştirmeyi hedefler.
+        </p>
+
+        <div class="content-grid">
+            <div class="image-placeholder">🔧</div>
+            <div>
+                <h3>Bisiklet Bakım & Teknik</h3>
+                <p>Bisiklet bakımı, temel tamir bilgisi ve sürüş tekniği eğitimleri düzenli olarak verilmektedir. Üyeler kendi bisikletlerinin bakımını yapabilecek bilgiyle donatılır.</p>
+                <ul class="feature-list">
+                    <li>Temel bisiklet bakım ve tamiri</li>
+                    <li>Lastik değişimi ve zincir bakımı</li>
+                    <li>Vites ayarı ve fren sistemleri</li>
+                    <li>Sürüş pozisyonu ve ergonomi</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Etkinlikler -->
+    <section class="highlight-section">
+        <h2>Etkinliklerimiz</h2>
+        <p class="section-intro">
+            Bisiklet topluluğu yıl boyunca farklı formatlarda etkinlikler düzenler. Haftalık sürüşlerden çok günlük kamplara, teknik eğitimlerden sosyal buluşmalara kadar geniş bir etkinlik takvimi.
+        </p>
+
+        <div class="event-cards">
+            <div class="event-card">
+                <div class="card-icon">🌅</div>
+                <h3>Belgrad Sabah Sürüşü</h3>
+                <p>Her Pazar sabah 08:00'de Belgrad Ormanı'nda buluşma. Ortalama 30 km haftalık rota. Kendi bisikletinle katıl, tempo gruba göre ayarlanır. Ücretsiz.</p>
+            </div>
+            <div class="event-card">
+                <div class="card-icon">🏔️</div>
+                <h3>MTB Teknik Beceri Eğitimi</h3>
+                <p>Aydos Ormanı'nda 2 haftalık yoğun eğitim programı. İniş-çıkış, viraj ve engel teknikleri üzerine pratik çalışmalar.</p>
+            </div>
+            <div class="event-card">
+                <div class="card-icon">🏕️</div>
+                <h3>Kazdağları Enduro Kampı</h3>
+                <p>3 gün, 120+ km trail riding deneyimi. Konaklama ve ulaşım dahil. Çanakkale'nin eşsiz doğasında unutulmaz bir bisiklet macerası.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ekipman -->
+    <section>
+        <h2>Ekipman & <em>Güvenlik</em></h2>
+        <p class="section-intro">
+            Güvenli sürüş, bisiklet sporunun temel prensibidir. Topluluk, üyelerinin doğru ekipmanla donatılmasına büyük önem verir.
+        </p>
+
+        <div class="content-grid">
+            <div>
+                <h3>Doğru Ekipman Seçimi</h3>
+                <p>Yol bisikleti mi, dağ bisikleti mi? Hangi kask, hangi eldiven? Topluluk deneyimli üyeleri aracılığıyla yeni başlayanlara ekipman seçiminde rehberlik eder.</p>
+                <ul class="feature-list">
+                    <li>Bisiklet türü ve beden seçimi danışmanlığı</li>
+                    <li>Kask ve güvenlik ekipmanları bilgilendirmesi</li>
+                    <li>Mevsime uygun kıyafet önerileri</li>
+                    <li>Tamir kiti ve yedek parça tavsiyeleri</li>
+                </ul>
+            </div>
+            <div class="image-placeholder">🪖</div>
+        </div>
+    </section>
+
+    
+    <!-- EKIBIMIZ / ANTRENORLER -->
+    <section class="team-section">
+        <h2>Antrenör & Kaptanlar</h2>
+        <div class="team-subtitle">Topluluk Liderleri</div>
+        
+        <div class="team-carousel-wrap">
+            <button class="team-arrow team-arrow-left" onclick="if(window.teamScroll) window.teamScroll(this, -1)">&#8249;</button>
+            <button class="team-arrow team-arrow-right" onclick="if(window.teamScroll) window.teamScroll(this, 1)">&#8250;</button>
+            
+            <div class="team-carousel">
+                <div class="team-card">
+                    <div class="team-card-placeholder">🚴</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Baş Antrenör</span>
+                        <span class="team-card-role">Eğitmen</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-placeholder">🚴‍♀️</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Takım Kaptanı</span>
+                        <span class="team-card-role">Kaptan</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-placeholder">🚲</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Yardımcı Kaptan</span>
+                        <span class="team-card-role">Yönetici</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.teamScroll = function(btn, dir) {
+            const wrap = btn.closest('.team-carousel-wrap');
+            if(!wrap) return;
+            const carousel = wrap.querySelector('.team-carousel');
+            const cardElement = carousel.querySelector('.team-card');
+            if(!carousel || !cardElement) return;
+            const cardWidth = cardElement.offsetWidth + 24;
+            carousel.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+        }
+    </script>
+
+    <div id="footer-placeholder"></div>
+    <script src="/footer.js"></script>
+
+    <script>
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            if (token && user) {
+                const userData = JSON.parse(user);
+                const profileBtn = document.getElementById('profileBtn');
+                const signupBtn = document.getElementById('signupBtn');
+                profileBtn.style.display = 'flex';
+                profileBtn.textContent = (userData.firstName?.charAt(0) || 'U') + (userData.lastName?.charAt(0) || 'S');
+                signupBtn.style.display = 'none';
+            }
+        }
+        function toggleProfile() { document.getElementById('profileMenu').classList.toggle('show'); }
+        function logout() { localStorage.removeItem('token'); localStorage.removeItem('user'); location.reload(); }
+        document.addEventListener('click', (e) => {
+            const profileBtn = document.getElementById('profileBtn');
+            const profileMenu = document.getElementById('profileMenu');
+            if (profileBtn && profileMenu && !profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+                profileMenu.classList.remove('show');
+            }
+        });
+        window.addEventListener('load', checkAuth);
+        let lastScrollTop = 0;
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 80) {
+                nav.classList.add('nav-hidden');
+            } else {
+                nav.classList.remove('nav-hidden');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        }, false);
+    </script>
+</body>
+</html>

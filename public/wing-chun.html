@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wing Chun - YTU Spor Topluluklari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --sky: #C8E8F5; --sky-mid: #A8D4EC; --blue: #2A7DB0; --blue-dark: #1A5A82;
+            --white: #FAFCFE; --cream: #F2F7FA; --ink: #0D2233; --ink-mid: #2C4A5E; --border: rgba(42,125,176,0.15);
+        }
+
+        body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+
+        .hero { margin-top: 110px; padding: 100px 56px; text-align: center; background: linear-gradient(160deg, var(--sky) 0%, var(--sky-mid) 100%); }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 64px; margin-bottom: 20px; }
+        .hero p { font-size: 18px; color: var(--ink-mid); }
+
+        section { padding: 80px 56px; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 48px; margin-bottom: 32px; }
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .card { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 12px; }
+        .card p { color: var(--ink-mid); line-height: 1.7; }
+        .list { margin-top: 18px; list-style: none; }
+        .list li { padding: 8px 0; color: var(--ink-mid); border-bottom: 1px solid var(--border); }
+
+
+        @media (max-width: 1024px) {
+            .hero { margin-top: 90px; padding: 60px 28px; }
+            section { padding: 60px 28px; }
+            .content-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script src="/darkmode.js"></script>
+    <link rel="stylesheet" href="/shared.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <script src="/navbar.js"></script>
+
+    <section class="hero">
+        <h1>🥋 Wing Chun</h1>
+        <p>Hizli refleks, denge ve yakin mesafe savunma teknikleri.</p>
+    </section>
+
+    <section>
+        <h2>Topluluk Hakkinda</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>Antrenmanlar</h3>
+                <p>Wing Chun temel prensipleri olan merkez cizgi, zamanlama ve akis odakli egitimler duzenlenir.</p>
+                <ul class="list">
+                    <li>Temel durus ve adim teknikleri</li>
+                    <li>Refleks ve hiz calismalari</li>
+                    <li>Eslestirmeli uygulama</li>
+                    <li>Kondisyon ve koordinasyon</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Etkinlikler</h3>
+                <p>Donem icinde seminerler, acik dersler ve topluluk ici teknik gunleri yapilir.</p>
+                <ul class="list">
+                    <li>Aylik teknik seminer</li>
+                    <li>Acik ders gunu</li>
+                    <li>Topluluklar arasi bulusma</li>
+                    <li>Temel seviye sinav gunu</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- EKIBIMIZ / ANTRENORLER -->
+    <section class="team-section">
+        <h2>Antrenör & Kaptanlar</h2>
+        <div class="team-subtitle">Topluluk Liderleri</div>
+        
+        <div class="team-carousel-wrap">
+            <button class="team-arrow team-arrow-left" onclick="if(window.teamScroll) window.teamScroll(this, -1)">&#8249;</button>
+            <button class="team-arrow team-arrow-right" onclick="if(window.teamScroll) window.teamScroll(this, 1)">&#8250;</button>
+            
+            <div class="team-carousel">
+                <div class="team-card">
+                    <div class="team-card-placeholder">🥋</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Baş Antrenör</span>
+                        <span class="team-card-role">Eğitmen</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-placeholder">🥊</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Takım Kaptanı</span>
+                        <span class="team-card-role">Kaptan</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-placeholder">⛩️</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Yardımcı Kaptan</span>
+                        <span class="team-card-role">Yönetici</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.teamScroll = function(btn, dir) {
+            const wrap = btn.closest('.team-carousel-wrap');
+            if(!wrap) return;
+            const carousel = wrap.querySelector('.team-carousel');
+            const cardElement = carousel.querySelector('.team-card');
+            if(!carousel || !cardElement) return;
+            const cardWidth = cardElement.offsetWidth + 24;
+            carousel.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+        }
+    </script>
+
+    <div id="footer-placeholder"></div>
+    <script src="/footer.js"></script>
+
+    <script>
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            if (token && user) {
+                const userData = JSON.parse(user);
+                const profileBtn = document.getElementById('profileBtn');
+                const signupBtn = document.getElementById('signupBtn');
+                profileBtn.style.display = 'flex';
+                profileBtn.textContent = ((userData.firstName || 'U').charAt(0) + (userData.lastName || 'S').charAt(0)).toUpperCase();
+                signupBtn.style.display = 'none';
+            }
+        }
+        function toggleProfile() {
+            document.getElementById('profileMenu').classList.toggle('active');
+        }
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('profileMenu');
+            const btn = document.getElementById('profileBtn');
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+        window.addEventListener('load', checkAuth);
+        checkAuth();
+    </script>
+</body>
+</html>

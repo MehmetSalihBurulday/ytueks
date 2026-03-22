@@ -1,0 +1,16 @@
+node_modules
+.env
+.env.production
+*.sqlite
+database.sqlite
+.git
+.gitignore
+README.md
+admin-accounts.txt
+scripts/
+*.md
+.DS_Store
+private.pem
+public.pem
+docker-compose.yml
+k8s/

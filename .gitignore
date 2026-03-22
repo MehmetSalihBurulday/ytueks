@@ -1,0 +1,23 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+dist/
+build/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Hassas dosyalar
+admin-accounts.txt
+database.sqlite
+scripts/
+*.pem
+.env.production

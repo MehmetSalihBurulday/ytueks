@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTÜ Spor Toplulukları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/shared.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sky: #C8E8F5;
+            --sky-mid: #A8D4EC;
+            --sky-deep: #6FB5D8;
+            --blue: #2A7DB0;
+            --blue-dark: #1A5A82;
+            --white: #FAFCFE;
+            --cream: #F2F7FA;
+            --ink: #0D2233;
+            --ink-mid: #2C4A5E;
+            --muted: #7A9AAD;
+            --border: rgba(42,125,176,0.15);
+            /* Yeni Modern Değişkenler */
+            --glass-bg: rgba(250, 252, 254, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-soft: 0 20px 40px rgba(42, 125, 176, 0.08);
+            --shadow-hover: 0 30px 60px rgba(42, 125, 176, 0.15);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ── ORTAK ANİMASYONLAR ────────────────────────────── */
+        @keyframes fadeUpLoad {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--blue-dark), var(--sky-deep));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* ── HERO ────────────────────────────── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            padding-top: 80px;
+            background: linear-gradient(to bottom right, var(--white), var(--cream));
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 56px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 28px;
+            animation: fadeUpLoad 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px; height: 2px;
+            background: var(--blue);
+            border-radius: 2px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 6.5vw, 88px);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--ink);
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUpLoad 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--blue);
+            position: relative;
+        }
+        .hero-title em::after {
+            content: '';
+            position: absolute;
+            bottom: 8px; left: 0; right: 0;
+            height: 12px;
+            background: var(--sky);
+            z-index: -1;
+            transform: skewX(-15deg);
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--muted);
+            max-width: 420px;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUpLoad 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUpLoad 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        .btn-primary {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+            color: var(--white);
+            padding: 20px 44px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(42, 125, 176, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 25px rgba(42, 125, 176, 0.3);
+        }
+        .btn-primary:hover::before { left: 100%; }
+
+        .btn-ghost {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            text-decoration: none;
+            padding: 10px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .btn-ghost::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0%; height: 2px;
+            background: var(--blue);
+            transition: width 0.3s ease;
+        }
+        .btn-ghost:hover { color: var(--blue); }
+        .btn-ghost:hover::after { width: 100%; }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(111,181,216,0.6) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(200,232,245,0.8) 0%, transparent 60%);
+            filter: blur(40px);
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .hero-circle-1, .hero-circle-2 {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(42,125,176,0.3);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .hero-circle-1 {
+            width: 550px; height: 550px;
+            animation: rotate 40s linear infinite;
+        }
+        .hero-circle-2 {
+            width: 380px; height: 380px;
+            border: 2px solid rgba(42,125,176,0.1);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            animation: rotate 25s linear infinite reverse;
+        }
+        @keyframes rotate { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 60px; left: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 24px 32px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            animation: fadeUpLoad 1s ease 1s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-badge-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--blue), var(--sky-deep));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        .hero-badge-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .hero-icons {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            font-size: 72px;
+            line-height: 1;
+            filter: drop-shadow(0 12px 24px rgba(42,125,176,0.2));
+        }
+
+        .hero-icons-row { display: flex; gap: 40px; }
+        .hero-icon-item {
+            font-size: 64px;
+            background: var(--white);
+            width: 100px; height: 100px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            box-shadow: var(--shadow-soft);
+            animation: floatIcon 6s ease-in-out infinite;
+            transition: transform 0.3s;
+        }
+        .hero-icon-item:hover { transform: scale(1.1) translateY(-10px) !important; cursor: pointer; }
+        .hero-icon-item:nth-child(2) { animation-delay: 1.5s; }
+        .hero-icon-item:nth-child(3) { animation-delay: 3s; }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ── TICKER ──────────────────────────── */
+        .ticker {
+            background: var(--blue);
+            padding: 16px 0;
+            overflow: hidden;
+            color: var(--white);
+        }
+        .ticker-track {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: tickerMove 25s linear infinite;
+        }
+        .ticker-item {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .ticker-item::after { content: '★'; color: var(--sky-mid); font-size: 10px; }
+        @keyframes tickerMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ── STATS (Sayısal Veriler) ─────────── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--white);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .stat {
+            padding: 60px 40px;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        .stat:last-child { border-right: none; }
+        .stat:hover { background: var(--cream); transform: translateY(-5px); }
+
+        .stat-num-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--blue-dark);
+            line-height: 1;
+        }
+        .stat-plus { font-size: 32px; color: var(--sky-deep); font-weight: 700; margin-top: 4px; }
+        .stat-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ── TOPLULUKLAR ─────────────────────── */
+        .section-wrap {
+            padding: 140px 56px;
+            background: var(--cream);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--blue); border-radius: 2px;}
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .section-desc {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 350px;
+        }
+
+        /* Modern Bento/Grid Community Cards */
+        .comm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .comm-card {
+            background: var(--white);
+            padding: 48px 40px;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid var(--border);
+        }
+
+        .comm-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(200,232,245,0.4) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .comm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--sky-mid);
+        }
+        .comm-card:hover::before { opacity: 1; }
+
+        .card-num {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 24px;
+            position: relative; z-index: 2;
+        }
+
+        .card-emoji { 
+            font-size: 48px; 
+            margin-bottom: 24px; 
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative; z-index: 2;
+        }
+        .comm-card:hover .card-emoji { transform: scale(1.2) rotate(5deg); }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 16px;
+            line-height: 1.2;
+            transition: color 0.3s;
+            position: relative; z-index: 2;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--muted);
+            flex: 1;
+            position: relative; z-index: 2;
+        }
+
+        .card-loc {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-top: 32px;
+            display: inline-flex;
+            align-items: center;
+            background: var(--sky);
+            padding: 8px 16px;
+            border-radius: 50px;
+            position: relative; z-index: 2;
+        }
+
+        .card-arrow {
+            position: absolute;
+            top: 40px; right: 40px;
+            width: 40px; height: 40px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            color: var(--blue);
+            transition: all 0.4s ease;
+            z-index: 2;
+        }
+        .comm-card:hover .card-arrow { 
+            background: var(--blue); 
+            color: var(--white);
+            transform: translate(4px, -4px) rotate(45deg); 
+        }
+
+        /* ── BIZ KIMIZ CAROUSEL ──────────────── */
+        .yk-section {
+            background: var(--white);
+            padding: 140px 56px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .yk-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 700;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .yk-subtitle {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 64px;
+        }
+        .yk-carousel-wrap {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .yk-carousel {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding: 20px 0 40px;
+        }
+        .yk-carousel::-webkit-scrollbar { display: none; }
+        .yk-card {
+            flex: 0 0 260px;
+            height: 380px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--cream);
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .yk-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .yk-card-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+            transition: transform 0.5s ease;
+        }
+        .yk-card:hover .yk-card-placeholder { transform: scale(1.05); }
+        
+        .yk-card-info {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .yk-card-role {
+            color: var(--blue-dark);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .yk-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            background: var(--white);
+            color: var(--blue);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(42,125,176,0.15);
+        }
+        .yk-arrow:hover { background: var(--blue); color: var(--white); transform: translateY(-50%) scale(1.1); }
+        .yk-arrow-left { left: -28px; }
+        .yk-arrow-right { right: -28px; }
+
+        /* ── KAYIT FORMU ───────────────────────────── */
+        .register-section {
+            background: var(--ink);
+            color: var(--white);
+            padding: 140px 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-deco {
+            position: absolute;
+            right: -100px; top: -100px;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(42,125,176,0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .register-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .register-left .section-title { color: var(--white); margin-bottom: 24px; }
+        .register-left .eyebrow { color: var(--sky); }
+        .register-left .eyebrow::before { background: var(--sky); }
+        
+        .register-desc {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--sky-mid);
+            margin-bottom: 48px;
+        }
+
+        .register-perks { display: flex; flex-direction: column; gap: 20px; }
+        .perk {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--white);
+            background: rgba(255,255,255,0.03);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .perk-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--sky);
+            box-shadow: 0 0 10px var(--sky);
+            flex-shrink: 0;
+        }
+
+        /* Modern Form */
+        .form-card {
+            background: var(--white);
+            padding: 56px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            color: var(--ink);
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 24px; }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--cream);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--ink);
+            padding: 16px 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus { 
+            border-color: var(--blue); 
+            background: var(--white); 
+            box-shadow: 0 0 0 4px rgba(42,125,176,0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 16px;
+            padding: 20px;
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(42,125,176,0.2);
+        }
+        .submit-btn:hover { 
+            background: var(--blue-dark); 
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(42,125,176,0.3);
+        }
+
+        /* ── GÜNCEL REVEAL ANİMASYONLARI ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.reveal-left { transform: translateX(-40px); }
+        .reveal.reveal-right { transform: translateX(40px); }
+        .reveal.reveal-scale { transform: scale(0.9); }
+        
+        .reveal.in { opacity: 1; transform: translate(0) scale(1); }
+        .d1 { transition-delay: 0.1s; }
+        .d2 { transition-delay: 0.2s; }
+        .d3 { transition-delay: 0.3s; }
+
+        /* ── RESPONSIVE ──────────────────────── */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .hero-left { padding: 40px 28px 60px; text-align: center; align-items: center; }
+            .hero-sub { margin-left: auto; margin-right: auto; }
+            .section-wrap { padding: 100px 28px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .register-section { padding: 100px 28px; }
+            .register-inner { grid-template-columns: 1fr; gap: 64px; }
+            .form-card { padding: 40px 32px; }
+            .yk-arrow { display: none; } /* Mobilde kaydırma oklarını gizle, touch ile kaysın */
+        }
+
+        @media (max-width: 768px) {
+            .section-head { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 56px; }
+            .comm-grid { grid-template-columns: 1fr; }
+            .comm-card { min-height: auto; }
+            .stats { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+        .alert.show { display: block; animation: fadeUpLoad 0.4s ease; }
+        .alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    </style>
+    <script src="/darkmode.js"></script>
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <section class="hero" id="anasayfa">
+        <div class="hero-left">
+            <div class="hero-eyebrow">YTÜ Davutpaşa — Est. 2009</div>
+            <h1 class="hero-title">
+                Sporda<br>
+                <em>sınır yok.</em>
+            </h1>
+            <p class="hero-sub">
+                Yıldız Teknik Üniversitesi'nin 8 spor topluluğu. Kürekten parkour'a, buz sporlarından bisiklete — her branşta gerçek bir deneyim seni bekliyor.
+            </p>
+            <div class="hero-actions">
+                <a href="#kayit" class="btn-primary">Hemen Üye Ol</a>
+                <a href="#topluluklar" class="btn-ghost">Toplulukları Keşfet</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-visual"></div>
+            <div class="hero-circle-1"></div>
+            <div class="hero-circle-2"></div>
+            <div class="hero-icons">
+                <div class="hero-icons-row">
+                    <div class="hero-icon-item">🚣</div>
+                    <div class="hero-icon-item">⛸️</div>
+                    <div class="hero-icon-item">🛹</div>
+                </div>
+                <div class="hero-icons-row" style="margin-top:24px;">
+                    <div class="hero-icon-item">🏃</div>
+                    <div class="hero-icon-item">⛷️</div>
+                    <div class="hero-icon-item">🚴</div>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-num">250+</div>
+                <div class="hero-badge-label">Aktif Sporcu</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-track">
+            <span class="ticker-item">Kürek</span>
+            <span class="ticker-item">Buz Sporları</span>
+            <span class="ticker-item">Yıldız Teker</span>
+            <span class="ticker-item">Parkour</span>
+            <span class="ticker-item">Kış Sporları</span>
+            <span class="ticker-item">Wing Chun</span>
+            <span class="ticker-item">Bisiklet</span>
+            <span class="ticker-item">250+ Üye</span>
+            <span class="ticker-item">48 Etkinlik / Yıl</span>
+            <span class="ticker-item">Kürek</span>
+            <span class="ticker-item">Buz Sporları</span>
+            <span class="ticker-item">Yıldız Teker</span>
+            <span class="ticker-item">Parkour</span>
+            <span class="ticker-item">Kış Sporları</span>
+            <span class="ticker-item">Wing Chun</span>
+            <span class="ticker-item">Bisiklet</span>
+        </div>
+    </div>
+
+    <div class="stats" id="stats-section">
+        <div class="stat reveal">
+            <div class="stat-num-wrap">
+                <div class="stat-num counter" data-target="250">0</div>
+                <div class="stat-plus">+</div>
+            </div>
+            <div class="stat-label">Aktif Üye</div>
+        </div>
+        <div class="stat reveal d1">
+            <div class="stat-num-wrap">
+                <div class="stat-num counter" data-target="8">0</div>
+            </div>
+            <div class="stat-label">Spor Topluluğu</div>
+        </div>
+        <div class="stat reveal d2">
+            <div class="stat-num-wrap">
+                <div class="stat-num counter" data-target="48">0</div>
+            </div>
+            <div class="stat-label">Yıllık Etkinlik</div>
+        </div>
+        <div class="stat reveal d3">
+            <div class="stat-num-wrap">
+                <div class="stat-num counter" data-target="15">0</div>
+                <div class="stat-plus">+</div>
+            </div>
+            <div class="stat-label">Yıllık Deneyim</div>
+        </div>
+    </div>
+
+    <section class="section-wrap" id="topluluklar">
+        <div class="section-head">
+            <div class="reveal reveal-left">
+                <div class="eyebrow">Branşlar</div>
+                <h2 class="section-title">Topluluk<em class="gradient-text">larımız</em></h2>
+            </div>
+            <p class="section-desc reveal reveal-right d1">Her spor, farklı bir tutku. Doğru topluluğu bul, sınırlarını keşfet ve harekete geç.</p>
+        </div>
+
+        <div class="comm-grid">
+            <a href="/bisiklet.html" class="comm-card reveal reveal-scale">
+                <div class="card-num">NO. 01</div>
+                <span class="card-emoji">🚴</span>
+                <div class="card-title">Bisiklet</div>
+                <div class="card-desc">Yol ve dağ bisikleti. Belgrad Ormanı patikalarında pedal çevir.</div>
+                <div class="card-loc">📍 Belgrad & Aydos Ormanı</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="/buz-sporlari.html" class="comm-card reveal reveal-scale d1">
+                <div class="card-num">NO. 02</div>
+                <span class="card-emoji">⛸️</span>
+                <div class="card-title">Buz Sporları</div>
+                <div class="card-desc">Buz pateni, buz hokeyi ve kızak. Pistte ustalık, hız ve denge.</div>
+                <div class="card-loc">📍 Galleria & Bağcılar</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="#" class="comm-card reveal reveal-scale d2">
+                <div class="card-num">NO. 03 <span style="margin-left:8px;font-size:9px;background:var(--sky);color:var(--blue);padding:3px 8px;border-radius:12px;">YAKINDA</span></div>
+                <span class="card-emoji">🌀</span>
+                <div class="card-title">Flow Arts</div>
+                <div class="card-desc">Poi, staff, ateş çemberi ve duman sanatı. Ritim ve akış.</div>
+                <div class="card-loc">📍 YTÜ Kampüsü</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="/kayak.html" class="comm-card reveal reveal-scale">
+                <div class="card-num">NO. 04</div>
+                <span class="card-emoji">⛷️</span>
+                <div class="card-title">Kış Sporları</div>
+                <div class="card-desc">Kayak, snowboard ve kar yürüyüşü. Karlı dağlarda özgürlük.</div>
+                <div class="card-loc">📍 Uludağ & Kartepe</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="/kurek.html" class="comm-card reveal reveal-scale d1">
+                <div class="card-num">NO. 05</div>
+                <span class="card-emoji">🚣</span>
+                <div class="card-title">Kürek</div>
+                <div class="card-desc">Su üzerinde güç, ritim ve takım ruhu. Denizde özgürlüğü yaşa.</div>
+                <div class="card-loc">📍 Haliç & Büyükçekmece</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="/parkour.html" class="comm-card reveal reveal-scale d2">
+                <div class="card-num">NO. 06</div>
+                <span class="card-emoji">🏃</span>
+                <div class="card-title">Parkour</div>
+                <div class="card-desc">Şehri senin pistine dönüştür. Atla, tırman, aş — sınır yok.</div>
+                <div class="card-loc">📍 YTÜ Davutpaşa</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="/wing-chun.html" class="comm-card reveal reveal-scale">
+                <div class="card-num">NO. 07</div>
+                <span class="card-emoji">🥋</span>
+                <div class="card-title">Wing Chun</div>
+                <div class="card-desc">Refleks, denge ve yakın mesafe savunma teknikleri.</div>
+                <div class="card-loc">📍 Kapalı Spor Salonu</div>
+                <div class="card-arrow">↗</div>
+            </a>
+            <a href="/yildiz-teker.html" class="comm-card reveal reveal-scale d1">
+                <div class="card-num">NO. 08</div>
+                <span class="card-emoji">🛹</span>
+                <div class="card-title">Yıldız Teker</div>
+                <div class="card-desc">Inline paten, kaykay ve scooter. Kampüste tekerlekli özgürlük.</div>
+                <div class="card-loc">📍 YTÜ Kampüsü & Maçka</div>
+                <div class="card-arrow">↗</div>
+            </a>
+        </div>
+    </section>
+
+    <section class="yk-section" id="bizkimiz">
+        <h2 class="reveal reveal-scale">Biz <em class="gradient-text">Kimiz?</em></h2>
+        <div class="yk-subtitle reveal d1">Yönetim Kurulu</div>
+
+        <div class="yk-carousel-wrap reveal d2">
+            <button class="yk-arrow yk-arrow-left" onclick="ykScroll(-1)">‹</button>
+            <button class="yk-arrow yk-arrow-right" onclick="ykScroll(1)">›</button>
+
+            <div class="yk-carousel" id="ykCarousel">
+                <div class="yk-card">
+                    <div class="yk-card-placeholder">🏔️</div>
+                    <div class="yk-card-info">
+                        <span class="yk-card-role">Başkan</span>
+                    </div>
+                </div>
+                <div class="yk-card">
+                    <div class="yk-card-placeholder">🚣</div>
+                    <div class="yk-card-info">
+                        <span class="yk-card-role">Başkan Yrd.</span>
+                    </div>
+                </div>
+                <div class="yk-card">
+                    <div class="yk-card-placeholder">⛸️</div>
+                    <div class="yk-card-info">
+                        <span class="yk-card-role">Başkan Yrd.</span>
+                    </div>
+                </div>
+                <div class="yk-card">
+                    <div class="yk-card-placeholder">🏃</div>
+                    <div class="yk-card-info">
+                        <span class="yk-card-role">Sekreter</span>
+                    </div>
+                </div>
+                <div class="yk-card">
+                    <div class="yk-card-placeholder">⛷️</div>
+                    <div class="yk-card-info">
+                        <span class="yk-card-role">Sayman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="register-section" id="kayit">
+        <div class="register-deco"></div>
+        <div class="register-inner">
+            <div class="register-left reveal reveal-left">
+                <div class="eyebrow">Başvuru</div>
+                <h2 class="section-title">Aramıza <em class="gradient-text">katıl</em></h2>
+                <p class="register-desc">Antrenmanlar, kamplar, yarışmalar ve topluluk etkinlikleri seni bekliyor. Ücretsiz başlangıç eğitimleriyle her seviyeye kapımız açık.</p>
+                <div class="register-perks">
+                    <div class="perk"><div class="perk-dot"></div>Tüm 8 topluluğa sınırsız erişim</div>
+                    <div class="perk"><div class="perk-dot"></div>Ücretsiz branş başlangıç eğitimleri</div>
+                    <div class="perk"><div class="perk-dot"></div>Yurt içi kamp ve macera turları</div>
+                    <div class="perk"><div class="perk-dot"></div>Kulüp içi ekipman desteği</div>
+                </div>
+            </div>
+            <div class="register-right reveal reveal-right d1">
+                <div class="form-card">
+                    <div id="formAlert" class="alert"></div>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Ad</label>
+                                <input type="text" name="firstName" class="form-control" placeholder="Örn: Ahmet" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Soyad</label>
+                                <input type="text" name="lastName" class="form-control" placeholder="Örn: Yılmaz" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">E-posta</label>
+                            <input type="email" name="email" class="form-control" placeholder="ornek@yildiz.edu.tr" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telefon</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="05xx xxx xx xx" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Şifre</label>
+                            <input type="password" name="password" class="form-control" placeholder="Güçlü bir şifre belirleyin" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Fakülte</label>
+                            <select name="faculty" class="form-control">
+                                <option value="">Fakültenizi Seçin...</option>
+                                <option>Makina Fakültesi</option>
+                                <option>Elektrik-Elektronik Fakültesi</option>
+                                <option>İnşaat Fakültesi</option>
+                                <option>Kimya-Metalurji Fakültesi</option>
+                                <option>Mimarlık Fakültesi</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Topluluğa Katıl →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // ── Gelişmiş Scroll Reveal ──
+        const revealEls = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { 
+                if (e.isIntersecting) {
+                    e.target.classList.add('in'); 
+                    // Sayı sayma animasyonunu tetikle
+                    if(e.target.querySelector('.counter')) {
+                        startCounters();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => obs.observe(el));
+
+        // ── Sayı Sayma (Counter) Animasyonu ──
+        let countersStarted = false;
+        function startCounters() {
+            if(countersStarted) return;
+            countersStarted = true;
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // Sayma hızı
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // ── Form İşlemleri ──
+        async function handleRegister(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const alert = document.getElementById('formAlert');
+            const btn = form.querySelector('.submit-btn');
+            
+            btn.innerHTML = 'Kaydediliyor... ⏳';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(formData))
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showAlert(alert, 'Aramıza hoş geldin! 🎉 Panele yönlendiriliyorsun...', 'success');
+                    setTimeout(() => { window.location.href = '/member-panel.html'; }, 2000);
+                } else {
+                    showAlert(alert, data.message || 'Kayıt başarısız oldu.', 'error');
+                    btn.innerHTML = 'Topluluğa Katıl →';
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                showAlert(alert, 'Bağlantı hatası: ' + error.message, 'error');
+                btn.innerHTML = 'Topluluğa Katıl →';
+                btn.disabled = false;
+            }
+        }
+
+        function showAlert(el, msg, type) {
+            el.textContent = msg;
+            el.className = 'alert show ' + type;
+            setTimeout(() => { el.className = 'alert'; }, 4000);
+        }
+
+        // ── Smooth Scroll ──
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+
+        // ── YK Carousel Kaydırma ──
+        const ykCarousel = document.getElementById('ykCarousel');
+        function ykScroll(dir) {
+            if (!ykCarousel) return;
+            const cardWidth = ykCarousel.querySelector('.yk-card').offsetWidth + 24;
+            ykCarousel.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+        }
+        
+    </script>
+    <script src="/navbar.js"></script>
+    <script src="/footer.js"></script>
+</body>
+</html>

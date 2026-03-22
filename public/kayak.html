@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kış Sporları - YTÜ Spor Toplulukları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sky: #C8E8F5; --sky-mid: #A8D4EC; --sky-deep: #6FB5D8; --blue: #2A7DB0; --blue-dark: #1A5A82;
+            --white: #FAFCFE; --cream: #F2F7FA; --ink: #0D2233; --ink-mid: #2C4A5E; --muted: #7A9AAD; --border: rgba(42,125,176,0.15);
+        }
+
+        html { scroll-behavior: smooth; } body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+        .hero { margin-top: 110px; padding: 100px 56px; text-align: center; background: linear-gradient(160deg, var(--sky) 0%, var(--sky-mid) 100%); min-height: 500px; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 700; color: var(--ink); margin-bottom: 24px; }
+        .hero p { font-size: 18px; color: var(--ink-mid); margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        section { padding: 80px 56px; }
+        section h2 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: var(--ink); margin-bottom: 40px; }
+        section h2 em { font-style: italic; color: var(--blue); }
+        .section-intro { font-size: 16px; color: var(--ink-mid); line-height: 1.8; max-width: 900px; margin-bottom: 48px; }
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-bottom: 80px; }
+        .content-grid h3 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+        .content-grid p { font-size: 15px; color: var(--ink-mid); line-height: 1.8; margin-bottom: 16px; }
+        .feature-list { list-style: none; margin: 32px 0; }
+        .feature-list li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--ink-mid); }
+        .feature-list li::before { content: '✓ '; color: var(--blue); font-weight: bold; margin-right: 8px; }
+        .image-placeholder { background: linear-gradient(160deg, var(--sky) 0%, var(--sky-mid) 100%); height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 120px; color: rgba(255,255,255,0.3); }
+@media (max-width: 1024px) { .hero { margin-top: 90px; padding: 60px 28px; }   section { padding: 60px 28px; }   .content-grid { grid-template-columns: 1fr; gap: 40px; } }
+    </style>
+    <script src="/darkmode.js"></script>
+    <link rel="stylesheet" href="/shared.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <script src="/navbar.js"></script>
+
+    <section class="hero">
+        <h1>⛷️ Kış Sporları</h1>
+        <p>Kayak, snowboard ve freeride. Kar, grafik ve adrenalin.</p>
+        <p style="font-size: 14px; margin-top: 16px;">📍 Uludağ & Kartepe Kayak Merkezleri</p>
+    </section>
+
+    <section>
+        <h2>Hakkında <em>Kış Sporları</em></h2>
+        <p class="section-intro">
+            YTÜ Kış Sporları topluluğu, kayak ve snowboard tutkunlarını bir araya getiriyor. Uludağ ve Kartepe'deki eğitim kamplarında profesyonel eğitmenlerle çalışıyoruz.
+        </p>
+
+        <div class="content-grid">
+            <div>
+                <h3>Eğitim Kampları</h3>
+                <p>Başlangıçtan ileri seviyeye kadar tüm katılımcılara uygun programlar sunuyoruz. Teknik, freeride ve park kayak dallarında uzmanlaşmış ekibimiz sizi sınırlarınızı aşmaya yardımcı olacak.</p>
+                <ul class="feature-list">
+                    <li>Teknik eğitim seansları</li>
+                    <li>Freeride kampı</li>
+                    <li>Park kayak kursları</li>
+                    <li>Snowboard eğitimi</li>
+                </ul>
+            </div>
+            <div class="image-placeholder">⛷️</div>
+        </div>
+
+        <div class="content-grid" style="direction: rtl;">
+            <div>
+                <h3>Etkinlikler & Turlar</h3>
+                <p>Dönem başında Uludağ ve Kartepe'de kış kampları düzenliyor, teknik seriniler ve grup tuşları yapıyoruz. Bölgesel ve ulusal yarışmalara da katılıyoruz.</p>
+                <ul class="feature-list">
+                    <li>Uludağ kış kampı</li>
+                    <li>Kartepe teknik eğitimi</li>
+                    <li>Grup freeride turları</li>
+                    <li>Ulusal yarışmaları</li>
+                </ul>
+            </div>
+            <div class="image-placeholder">🏆</div>
+        </div>
+    </section>
+
+    
+    <!-- EKIBIMIZ / ANTRENORLER -->
+    <section class="team-section">
+        <h2>Antrenör & Kaptanlar</h2>
+        <div class="team-subtitle">Topluluk Liderleri</div>
+        
+        <div class="team-carousel-wrap">
+            <button class="team-arrow team-arrow-left" onclick="if(window.teamScroll) window.teamScroll(this, -1)">&#8249;</button>
+            <button class="team-arrow team-arrow-right" onclick="if(window.teamScroll) window.teamScroll(this, 1)">&#8250;</button>
+            
+            <div class="team-carousel">
+                <div class="team-card">
+                    <div class="team-card-placeholder">🏂</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Baş Antrenör</span>
+                        <span class="team-card-role">Eğitmen</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-placeholder">🎿</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Takım Kaptanı</span>
+                        <span class="team-card-role">Kaptan</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-placeholder">🏔️</div>
+                    <div class="team-card-info">
+                        <span class="team-card-name">Yardımcı Kaptan</span>
+                        <span class="team-card-role">Yönetici</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.teamScroll = function(btn, dir) {
+            const wrap = btn.closest('.team-carousel-wrap');
+            if(!wrap) return;
+            const carousel = wrap.querySelector('.team-carousel');
+            const cardElement = carousel.querySelector('.team-card');
+            if(!carousel || !cardElement) return;
+            const cardWidth = cardElement.offsetWidth + 24;
+            carousel.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+        }
+    </script>
+
+    <div id="footer-placeholder"></div>
+    <script src="/footer.js"></script>
+
+    <script>
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            if (token && user) {
+                const userData = JSON.parse(user);
+                const profileBtn = document.getElementById('profileBtn');
+                const signupBtn = document.getElementById('signupBtn');
+                profileBtn.style.display = 'flex';
+                profileBtn.textContent = (userData.firstName?.charAt(0) || 'U') + (userData.lastName?.charAt(0) || 'S');
+                signupBtn.style.display = 'none';
+            }
+        }
+        function toggleProfile() { document.getElementById('profileMenu').classList.toggle('show'); }
+        function logout() { localStorage.removeItem('token'); localStorage.removeItem('user'); location.reload(); }
+        document.addEventListener('click', (e) => {
+            const profileBtn = document.getElementById('profileBtn');
+            const profileMenu = document.getElementById('profileMenu');
+            if (profileBtn && profileMenu && !profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+                profileMenu.classList.remove('show');
+            }
+        });
+        window.addEventListener('load', checkAuth);
+        let lastScrollTop = 0;
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 80) {
+                nav.classList.add('nav-hidden');
+            } else {
+                nav.classList.remove('nav-hidden');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+        checkAuth();
+    </script>
+</body>
+</html>

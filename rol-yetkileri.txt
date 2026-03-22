@@ -1,0 +1,142 @@
+ROL YETKİLERİ - ÜYE PANELİ ERİŞİM LİSTESİ
+=============================================
+Oluşturulma: 14 Mart 2026
+
+
+═══════════════════════════════════════════════
+1. MEMBER (Üye)
+═══════════════════════════════════════════════
+
+Dashboard Kartları:
+  ✅ Profilim              - Profil görüntüleme ve güncelleme
+  ✅ Aktivitelerim         - Kayıt olunan etkinlikler
+  ✅ Etkinlikler           - Katılınan etkinlikler
+  ✅ Blog Yazılarım        - Blog oluşturma/düzenleme/silme
+  ✅ Ekipman Ödünç         - Ekipman ödünç alma, geçmiş görme
+  ✅ Ayarlar               - Bildirim ayarları, hesap silme
+
+Göremediği:
+  ❌ Topluluk Yönetimi kartları
+  ❌ Blog & Rol Yönetimi kartı
+  ❌ Ekipman ekleme formu
+  ❌ Admin etkinlikler sayfası
+
+
+═══════════════════════════════════════════════
+2. EDITOR (Editör)
+═══════════════════════════════════════════════
+
+Dashboard Kartları:
+  ✅ Profilim
+  ✅ Aktivitelerim
+  ✅ Etkinlikler
+  ✅ Blog Yazılarım
+  ✅ Ekipman Ödünç
+  ✅ Ayarlar
+
+Genel Yönetim:
+  ✅ Blog & Rol Yönetimi   - Blog onay kuyruğu (yayınla/taslağa al)
+
+Göremediği:
+  ❌ Topluluk Yönetimi kartları
+  ❌ Rol atama bölümü (sadece blog onayı yapabilir)
+  ❌ Ekipman ekleme formu
+  ❌ Etkinlik oluşturma
+  ❌ Toplu mail gönderme
+
+
+═══════════════════════════════════════════════
+3. COMMUNITY ADMIN (Topluluk Admini)
+   - community_admin_kayak
+   - community_admin_kurek
+   - community_admin_buz_sporlari
+   - community_admin_parkour
+   - community_admin_wing_chun
+   - community_admin_yildiz_teker
+   - community_admin_flow_arts
+   - community_admin_genel
+═══════════════════════════════════════════════
+
+Dashboard Kartları:
+  ✅ Profilim
+  ✅ Aktivitelerim
+  ✅ Etkinlikler
+  ✅ Blog Yazılarım
+  ✅ Ekipman Ödünç         + Ekipman ekleme formu görünür
+  ✅ Ayarlar
+
+Topluluk Yönetimi:
+  ✅ Kendi topluluğunun kartı (1 adet)
+      → 📅 Etkinlikler     - Kendi topluluğuna etkinlik oluştur/listele/sil
+      → 🎒 Ekipman         - Kendi topluluğuna ekipman ekle/listele
+      → � Ödünç Takip     - Kendi topluluğuna ait ödünç kayıtlarını gör (kim, ne aldı)
+      → �📧 Toplu Mail      - Kendi topluluğu üyelerine mail gönder
+      → ❌ Üyeler          - GÖREMİYOR (sadece super admin)
+
+Genel Yönetim:
+  ✅ Blog & Rol Yönetimi   - Blog onay kuyruğu + Editör rol atama
+
+Göremediği:
+  ❌ Diğer toplulukların kartları
+  ❌ Üyeler sekmesi (topluluk panelinde)
+  ❌ Topluluk tahsis alanı (ekipman eklerken)
+
+
+═══════════════════════════════════════════════
+4. SUPER ADMIN (YK - Yönetim Kurulu)
+═══════════════════════════════════════════════
+
+Dashboard Kartları:
+  ✅ Profilim
+  ✅ Aktivitelerim
+  ✅ Etkinlikler
+  ✅ Blog Yazılarım
+  ✅ Ekipman Ödünç         + Ekipman ekleme formu
+                           + Topluluğa tahsis alanı görünür
+  ✅ Ayarlar
+
+Topluluk Yönetimi:
+  ✅ TÜM topluluk kartları (7 adet):
+      ⛷️  Kayak
+      🚣 Kürek
+      ⛸️  Buz Sporları
+      🧗 Parkour
+      🥋 Wing Chun
+      🛼 Yıldız Teker
+      � Flow Arts
+      �🏠 Genel
+
+  Her topluluk kartında:
+      → 📅 Etkinlikler     - Etkinlik oluştur/listele/sil
+      → 🎒 Ekipman         - Ekipman ekle/listele
+      → � Ödünç Takip     - Tüm ödünç kayıtlarını gör (kim, ne aldı, ne zaman)
+      → �📧 Toplu Mail      - Üyelere mail gönder
+      → 👥 Üyeler          - Tüm üyeleri görüntüle
+
+Genel Yönetim:
+  ✅ Blog & Rol Yönetimi   - Blog onay kuyruğu + Editör rol atama
+
+★ HER ŞEYİ GÖREBİLİR ★
+
+
+═══════════════════════════════════════════════
+ÖZET TABLO
+═══════════════════════════════════════════════
+
+Özellik                    │ member │ editor │ comm_admin │ super_admin
+───────────────────────────┼────────┼────────┼────────────┼────────────
+Profil görüntüle/düzenle   │   ✅   │   ✅   │     ✅     │     ✅
+Aktivitelerim              │   ✅   │   ✅   │     ✅     │     ✅
+Etkinliklere katıl         │   ✅   │   ✅   │     ✅     │     ✅
+Blog yaz/düzenle           │   ✅   │   ✅   │     ✅     │     ✅
+Ekipman ödünç al           │   ✅   │   ✅   │     ✅     │     ✅
+Ekipman ekle               │   ❌   │   ❌   │     ✅     │     ✅
+Ayarlar                    │   ✅   │   ✅   │     ✅     │     ✅
+Blog onaylama              │   ❌   │   ✅   │     ✅     │     ✅
+Editör rol atama           │   ❌   │   ❌   │     ✅     │     ✅
+Topluluk etkinlik oluştur  │   ❌   │   ❌   │  kendi ✅  │   tümü ✅
+Topluluk ekipman ekle      │   ❌   │   ❌   │  kendi ✅  │   tümü ✅
+Topluluk ödünç takip       │   ❌   │   ❌   │  kendi ✅  │   tümü ✅
+Topluluk mail gönder       │   ❌   │   ❌   │  kendi ✅  │   tümü ✅
+Topluluk üyeleri gör       │   ❌   │   ❌   │     ❌     │     ✅
+Topluluğa tahsis (ekip.)   │   ❌   │   ❌   │     ❌     │     ✅

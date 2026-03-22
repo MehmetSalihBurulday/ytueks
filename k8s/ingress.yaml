@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ytu-ekstrem-ingress
+  namespace: ytu-ekstrem
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ytueks.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ytu-ekstrem-service
+                port:
+                  number: 80
+    - host: www.ytueks.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ytu-ekstrem-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - ytueks.com
+        - www.ytueks.com
+      secretName: ytueks-com-tls

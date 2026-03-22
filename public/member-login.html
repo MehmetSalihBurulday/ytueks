@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uye Girisi - YTU Spor Topluluklari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sky: #C8E8F5;
+            --sky-mid: #A8D4EC;
+            --blue: #2A7DB0;
+            --blue-dark: #1A5A82;
+            --white: #FAFCFE;
+            --cream: #F2F7FA;
+            --ink: #0D2233;
+            --ink-mid: #2C4A5E;
+            --border: rgba(42, 125, 176, 0.15);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, var(--sky) 0%, var(--sky-mid) 100%);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 28px;
+            box-shadow: 0 20px 60px rgba(42, 125, 176, 0.15);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-logo {
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .card-logo img {
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .card-subtext {
+            font-size: 13px;
+            color: var(--ink-mid);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            color: var(--ink-mid);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .form-group { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--ink);
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--blue);
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(42, 125, 176, 0.12);
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(42, 125, 176, 0.2);
+        }
+
+        .alert {
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.12);
+            color: #166534;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.12);
+            color: #991b1b;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+    </style>
+    <script src="/darkmode.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-logo">
+                    <img src="/ekstrem-sporlar.png" alt="YTU Sporlar">
+                </div>
+                <div class="card-subtext">Uye Girisi</div>
+            </div>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" onclick="switchTab(event, 'login')">Giris Yap</button>
+                <button type="button" class="tab-btn" onclick="switchTab(event, 'register')">Kayit Ol</button>
+            </div>
+
+            <div id="login" class="tab-content active">
+                <form onsubmit="handleLogin(event)">
+                    <div id="loginAlert"></div>
+                    <div class="form-group">
+                        <label for="loginEmail">E-mail</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Sifre</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Giris Yap</button>
+                </form>
+            </div>
+
+            <div id="register" class="tab-content">
+                <form onsubmit="handleRegister(event)">
+                    <div id="registerAlert"></div>
+                    <div class="form-group">
+                        <label for="firstName">Ad</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Soyad</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">E-mail</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Telefon</label>
+                        <input type="text" id="registerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Sifre</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Kayit Ol</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(evt, tab) {
+            document.querySelectorAll('.tab-content').forEach(function (el) { el.classList.remove('active'); });
+            document.querySelectorAll('.tab-btn').forEach(function (el) { el.classList.remove('active'); });
+            document.getElementById(tab).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.token && data.user) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/member-panel.html';
+                    return;
+                }
+
+                const errorMessage = extractApiError(data) || 'Giris yapilamadi.';
+                showAlert('loginAlert', errorMessage, 'error');
+            } catch (error) {
+                showAlert('loginAlert', 'Baglanti hatasi olustu.', 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        phone: phone,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.token && data.user) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = '/member-panel.html';
+                    return;
+                }
+
+                const errorMessage = extractApiError(data) || 'Kayit yapilamadi.';
+                showAlert('registerAlert', errorMessage, 'error');
+            } catch (error) {
+                showAlert('registerAlert', 'Baglanti hatasi olustu.', 'error');
+            }
+        }
+
+        function extractApiError(data) {
+            if (!data) return '';
+            if (data.message) return data.message;
+            if (Array.isArray(data.errors) && data.errors.length > 0) {
+                return data.errors.map(function (e) { return e.msg; }).join(', ');
+            }
+            return '';
+        }
+
+        function showAlert(elementId, message, type) {
+            const alertEl = document.getElementById(elementId);
+            alertEl.innerHTML = '<div class="alert alert-' + type + '">' + message + '</div>';
+        }
+
+        window.addEventListener('load', function () {
+            if (localStorage.getItem('token')) {
+                window.location.href = '/member-panel.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: ytu-ekstrem
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  DB_DIALECT: "postgres"
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "ytu_ekstrem"
+  DB_USER: "postgres"
+  SITE_URL: "https://ytueks.com"
+  ALLOWED_ORIGINS: "https://ytueks.com,https://www.ytueks.com"
+  SMTP_HOST: ""
+  SMTP_PORT: "587"
+  SMTP_FROM: ""

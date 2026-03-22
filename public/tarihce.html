@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarihçe — YTÜ Ekstrem Sporlar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #FAFCFE;
+            color: #0D2233;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ── Background subtle pattern ── */
+        body::before {
+            content: '';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(242,247,250,0.5), rgba(250,252,254,1));
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Decorative glow ── */
+        .glow-top {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(42,125,176,0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ── Header ── */
+        .header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #2A7DB0, #6FB5D8);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        .header .subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #7A9AAD;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(36px, 7vw, 64px);
+            color: #0D2233;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        /* ── Timeline container ── */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px 100px;
+            z-index: 1;
+        }
+
+        /* ── Center line ── */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #A8D4EC 0px,
+                #A8D4EC 8px,
+                transparent 8px,
+                transparent 16px
+            );
+            transform: translateX(-50%);
+        }
+
+        /* ── Timeline item ── */
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(1)  { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2)  { animation-delay: 0.25s; }
+        .timeline-item:nth-child(3)  { animation-delay: 0.4s; }
+        .timeline-item:nth-child(4)  { animation-delay: 0.55s; }
+        .timeline-item:nth-child(5)  { animation-delay: 0.7s; }
+        .timeline-item:nth-child(6)  { animation-delay: 0.85s; }
+        .timeline-item:nth-child(7)  { animation-delay: 1.0s; }
+        .timeline-item:nth-child(8)  { animation-delay: 1.15s; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left items */
+        .timeline-item.left {
+            left: 0;
+            text-align: right;
+        }
+
+        /* Right items */
+        .timeline-item.right {
+            left: 50%;
+            text-align: left;
+        }
+
+        /* ── Dot on the line ── */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #2A7DB0;
+            border: 3px solid #FAFCFE;
+            box-shadow: 0 0 12px rgba(42,125,176,0.4);
+            z-index: 2;
+        }
+
+        .timeline-item.left::before {
+            right: -7px;
+        }
+
+        .timeline-item.right::before {
+            left: -7px;
+        }
+
+        /* ── Year label ── */
+        .year {
+            position: absolute;
+            top: 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #1A5A82;
+        }
+
+        .timeline-item.left .year {
+            right: -90px;
+        }
+
+        .timeline-item.right .year {
+            left: -90px;
+        }
+
+        /* ── Event tag ── */
+        .event-tag {
+            display: inline-block;
+            padding: 6px 20px;
+            background: linear-gradient(135deg, #2A7DB0, #4A9ACB);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* ── Event description ── */
+        .event-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #2C4A5E;
+            max-width: 250px;
+        }
+
+        .timeline-item.left .event-desc {
+            margin-left: auto;
+        }
+
+        .timeline-item.right .event-desc {
+            margin-right: auto;
+        }
+
+        /* ── Back button ── */
+        .back-btn {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(42,125,176,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(42,125,176,0.15);
+            border-radius: 12px;
+            color: #2C4A5E;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(42,125,176,0.15);
+            border-color: rgba(42,125,176,0.3);
+            color: #1A5A82;
+        }
+
+        .back-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 24px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding: 16px 20px 16px 60px;
+            }
+
+            .timeline-item::before {
+                left: 17px !important;
+                right: auto !important;
+            }
+
+            .year {
+                position: relative !important;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                display: block;
+                margin-bottom: 8px;
+                font-size: 18px;
+                color: #2A7DB0;
+            }
+
+            .timeline-item .event-desc {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                max-width: 100%;
+            }
+        }
+
+        /* ── Dark Mode Overrides ── */
+        html[data-theme="dark"] body::before {
+            background: linear-gradient(to top, rgba(15,17,23,0.8), rgba(15,17,23,1)) !important;
+        }
+        html[data-theme="dark"] .header h1 { color: #e2e8f4 !important; }
+        html[data-theme="dark"] .header .subtitle { color: #7a9aad !important; }
+        html[data-theme="dark"] .timeline::before {
+            background: repeating-linear-gradient(
+                to bottom,
+                #2a5280 0px, #2a5280 8px,
+                transparent 8px, transparent 16px
+            ) !important;
+        }
+        html[data-theme="dark"] .timeline-item::before {
+            background: #4da3d4 !important;
+            border-color: #0f1117 !important;
+        }
+        html[data-theme="dark"] .year { color: #4da3d4 !important; }
+        html[data-theme="dark"] .event-tag {
+            background: linear-gradient(135deg, #1d4d6e, #2a7db0) !important;
+        }
+        html[data-theme="dark"] .event-desc { color: #a8b8cc !important; }
+        html[data-theme="dark"] .back-btn {
+            background: rgba(77,163,212,0.1) !important;
+            color: #a8b8cc !important;
+            border-color: rgba(77,163,212,0.2) !important;
+        }
+        html[data-theme="dark"] .back-btn:hover {
+            background: rgba(77,163,212,0.18) !important;
+            color: #4da3d4 !important;
+        }
+    </style>
+    <script src="/darkmode.js"></script>
+    <link rel="stylesheet" href="/shared.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+    <script src="/navbar.js"></script>
+
+    <div class="glow-top"></div>
+
+    <header class="header" style="padding-top: 140px;">
+        <div class="icon"></div>
+        <p class="subtitle">Bir Bakışta</p>
+        <h1>TARİHÇEMİZ</h1>
+    </header>
+
+    <div class="timeline">
+
+        <!-- 2005 -->
+        <div class="timeline-item right">
+            <span class="year">2005</span>
+            <div class="event-tag">Kuruluş</div>
+            <p class="event-desc">
+                YTÜ Ekstrem Sporlar Topluluğu, bir grup macera tutkunu öğrenci tarafından kuruldu.
+            </p>
+        </div>
+
+        <!-- 2008 -->
+        <div class="timeline-item left">
+            <span class="year">2008</span>
+            <div class="event-tag">İlk Kamp</div>
+            <p class="event-desc">
+                Topluluğun ilk doğa kampı ve tırmanış etkinliği Bolu Abant'ta gerçekleştirildi.
+            </p>
+        </div>
+
+        <!-- 2012 -->
+        <div class="timeline-item right">
+            <span class="year">2012</span>
+            <div class="event-tag">Kayak Branşı</div>
+            <p class="event-desc">
+                Kış sporları branşı eklendi. Uludağ ve Kartalkaya'da düzenli kayak kampları başladı.
+            </p>
+        </div>
+
+        <!-- 2015 -->
+        <div class="timeline-item left">
+            <span class="year">2015</span>
+            <div class="event-tag">Kürek &amp; Su Sporları</div>
+            <p class="event-desc">
+                Haliç'te kürek antrenmanları başlatıldı. Su sporları topluluğun vazgeçilmezi oldu.
+            </p>
+        </div>
+
+        <!-- 2018 -->
+        <div class="timeline-item right">
+            <span class="year">2018</span>
+            <div class="event-tag">Parkour Ekibi</div>
+            <p class="event-desc">
+                Parkour ve freerunning branşı kuruldu. Kampüste düzenli antrenmanlar başladı.
+            </p>
+        </div>
+
+        <!-- 2020 -->
+        <div class="timeline-item left">
+            <span class="year">2020</span>
+            <div class="event-tag">Dijital Dönüşüm</div>
+            <p class="event-desc">
+                Pandemi döneminde online eğitimler ve sanal etkinliklerle faaliyetler sürdürüldü.
+            </p>
+        </div>
+
+        <!-- 2023 -->
+        <div class="timeline-item right">
+            <span class="year">2023</span>
+            <div class="event-tag">Wing Chun</div>
+            <p class="event-desc">
+                Wing Chun ve savunma sanatları branşı eklenerek topluluk yeni bir boyut kazandı.
+            </p>
+        </div>
+
+        <!-- 2026 -->
+        <div class="timeline-item left">
+            <span class="year">2026</span>
+            <div class="event-tag">Bugün</div>
+            <p class="event-desc">
+                7 aktif branş, yüzlerce üye ve onlarca etkinlikle YTÜ'nün en büyük spor topluluğu.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            if (token && user) {
+                const userData = JSON.parse(user);
+                const profileBtn = document.getElementById('profileBtn');
+                const signupBtn = document.getElementById('signupBtn');
+                profileBtn.style.display = 'flex';
+                profileBtn.textContent = ((userData.firstName || 'U').charAt(0) + (userData.lastName || 'S').charAt(0)).toUpperCase();
+                signupBtn.style.display = 'none';
+            }
+        }
+        function toggleProfile() {
+            document.getElementById('profileMenu').classList.toggle('active');
+        }
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('profileMenu');
+            const btn = document.getElementById('profileBtn');
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+        window.addEventListener('load', checkAuth);
+        checkAuth();
+    </script>
+</body>
+</html>
